@@ -2,8 +2,11 @@ import { getStore } from "@netlify/blobs";
 export default async (req) => {
   const store = getStore({ name: "approved", consistency: "strong" });
   if (req.method === "GET") {
-    const no = new URL(req.url).searchParams.get("no") || "";
-    const rec = no ? await store.get(no, { type: "json" }) : null;
+    const q = new URL(req.url).searchParams;
+    const no = q.get("no") || "";
+    const clean = (v) => String(v || "").trim().toLowerCase();
+    const found = no ? await store.get(no, { type: "json" }) : null;
+    const rec = found && clean(q.get("name")) === clean(found.name) ? found : null;
     return Response.json({ rec });
   }
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });

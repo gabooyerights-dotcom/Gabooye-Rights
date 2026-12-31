@@ -45,7 +45,7 @@ a.b.wa{background:linear-gradient(135deg,#f0d796,#b98f45);border:0}
 <p id="msg" role="status"></p>
 <script>
 const $=i=>document.getElementById(i);
-const ST={review:'قيد المراجعة',approved:'معتمد'};
+const ST={review:'قيد المراجعة',approved:'معتمد',rejected:'مرفوض'};
 let rows=[],key='',flt='';
 try{key=localStorage.getItem('gbkey')||''}catch(e){}
 const say=t=>$('msg').textContent=t;
@@ -66,12 +66,23 @@ function draw(){
   const q=$('q').value.trim().toLowerCase(),list=$('list');list.textContent='';
   const chips=$('chips');chips.textContent='';
   for(const[k,v]of[['','الكل'],...Object.entries(ST)]){const b=el('button',flt===k?'on':'',v);b.type='button';b.append(el('b','',String(rows.filter(o=>!k||o.state===k).length)));b.onclick=()=>{flt=k;draw()};chips.append(b)}
-  const found=rows.filter(o=>(!flt||o.state===flt)&&[o.no,o.name,o.details].join(' ').toLowerCase().includes(q));
+  const found=rows.filter(o=>(!flt||o.state===flt)&&[o.no,o.name,o.type,o.details].join(' ').toLowerCase().includes(q));
   say(found.length?'عدد الطلبات: '+found.length:'ما فيه طلبات');
   for(const o of found){
     const c=el('div','card'),top=el('div','top');c.dataset.s=o.state||'';
     top.append(el('span','',o.no+(o.name?' · '+o.name:'')),el('span','tag',ST[o.state]||'بدون حالة'));
-    c.append(top,el('div','sub',[...String(o.details||'').split('\n').slice(0,4),o.at&&new Date(o.at).toLocaleDateString('en-GB')].filter(Boolean).join('\n')||'تفاصيله في Netlify'));
+    c.append(top,el('div','sub',['الاسم: '+(o.name||'—'),'نوع الشهادة: '+(o.type||'—'),o.at&&'التاريخ: '+new Date(o.at).toLocaleDateString('en-GB'),o.details||'باقي التفاصيل في Netlify Forms'].filter(Boolean).join('\n')));
+    const sel=el('select'),save=el('button','save','تغيير الحالة');
+    for(const[k,v]of Object.entries(ST)){if(k==='approved'&&!(o.name&&o.type))continue;const p=el('option','',v);p.value=k;sel.append(p)}
+    sel.value=o.state;save.type='button';
+    save.onclick=async()=>{
+      if(sel.value===o.state||!confirm('تغيير حالة '+o.no+' إلى: '+ST[sel.value]+'؟'))return;
+      save.disabled=true;
+      try{const r=await fetch('/api/list',{method:'POST',headers:{'x-admin-key':key},body:JSON.stringify({no:o.no,state:sel.value})});
+        if(!r.ok)throw 0;o.state=sel.value;draw();say('تم تحديث '+o.no)}
+      catch(e){save.disabled=false;say('ما تم التحديث')}
+    };
+    for(const e of [sel,save]){const w=el('div','row');w.append(e);c.append(w)}
     const links=el('div','row'),i=String(o.link||'').indexOf('#');
     if(i>-1){const f=el('a','b wa',o.state==='approved'?'فتح النموذج':'فتح واعتماد');f.href='/'+o.link.slice(i);f.target='_blank';links.append(f);c.append(links)}
     list.append(c);

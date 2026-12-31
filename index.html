@@ -673,9 +673,9 @@ const q=s=>box.querySelector(s),li_=box.querySelectorAll("li");let msg=0,date=""
 const x=()=>["ar","so","en"].indexOf(lang)<0?2:["ar","so","en"].indexOf(lang);
 function draw(){const t=T[x()];box.dir=lang==="ar"?"rtl":"ltr";q("h2").textContent=t[0];q(".hint").textContent=t[1];q("form button").textContent=t[2];li_.forEach((l,i)=>l.querySelector("span").textContent=t[3+i]);q("output").textContent=msg?t[msg]+(date?" · "+date:""):""}
 function steps(n,now){li_.forEach((l,i)=>{l.classList.toggle("on",i<n);l.classList.toggle("now",i===now)})}
-q("form").onsubmit=async e=>{e.preventDefault();const no=q("input").value.trim().toUpperCase().replace(/\s/g,"");if(!no)return;msg=6;date="";steps(0,-1);draw();
+q("form").onsubmit=async e=>{e.preventDefault();const no=q("input").value.trim().toUpperCase().replace(/\s/g,"");if(!no)return;msg=6;date="";let rej=false;steps(0,-1);draw();
 try{const r=await fetch("/api/status?no="+encodeURIComponent(no));if(!r.ok)throw 0;const d=await r.json();
-if(d.state==="approved"){steps(3,-1);msg=8;date=d.date||""}else if(d.state==="review"){steps(2,1);msg=7}else msg=9}catch(err){msg=10}draw()};
+if(d.state==="approved"){steps(3,-1);msg=8;date=d.date||""}else if(d.state==="review"){steps(2,1);msg=7}else{msg=9;rej=d.state==="rejected"}}catch(err){msg=10}draw();if(rej){const l=document.getElementById("lg").value;q("output").textContent=l==="ar"?"تم رفض الطلب. تواصل معنا.":l==="so"?"Codsigaaga waa la diiday. Nala soo xiriir.":"Your request was rejected. Please contact us."}};
 box.addEventListener("click",e=>{if(e.target===box)setTimeout(()=>box.scrollIntoView({behavior:"smooth",block:"center"}),120)});
 document.getElementById("lg").addEventListener("change",()=>setTimeout(draw,50));draw()})()</script><style>
 #ft>div:not(#soc):not(#fql){display:none}

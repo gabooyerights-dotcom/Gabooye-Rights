@@ -6,6 +6,7 @@ export default async (req) => {
   if (!m) return Response.json({ state: "none" });
   const rec = await getStore({ name: "approved", consistency: "strong" }).get(no, { type: "json" });
   if (rec) return Response.json({ state: "approved", date: rec.date });
+  if (await getStore({ name: "rejected", consistency: "strong" }).get(no)) return Response.json({ state: "rejected" });
   const seq = await getStore({ name: "seq", consistency: "strong" }).get(m[1], { type: "json" });
   const n = Number(m[2]);
   return Response.json({ state: seq && n >= 1 && n <= seq.n ? "review" : "none" });

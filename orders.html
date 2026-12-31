@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gabooye - قائمة الطلبات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Tajawal,system-ui,sans-serif;background:#f6f4ee;color:#0b1f35;max-width:600px;margin:auto;padding:0 14px calc(40px + env(safe-area-inset-bottom));line-height:1.6}
+header{margin:0 -14px 16px;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;display:flex;align-items:center;gap:14px;background:radial-gradient(120% 140% at 100% 0,#1d416b,#0b1f35 65%);color:#fff;border-radius:0 0 26px 26px;box-shadow:0 10px 24px #0b1f3533}
+header img{width:54px;height:54px;border-radius:50%}h1{font-size:21px;font-weight:800;line-height:1.3}header small{color:#d9b877;font-size:13px}
+input,select,button,a.b{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid #e3ded2;background:#fff;color:#0b1f35}
+input,select{width:100%}input:focus,select:focus{outline:2px solid #a9824c;outline-offset:0}
+button,a.b{font-weight:700;text-align:center;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+button:active,a.b:active{transform:scale(.98)}
+#q{box-shadow:0 4px 14px #0b1f350d}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+#chips button{flex:none;min-height:38px;padding:4px 14px;border-radius:30px;font-size:14px}
+#chips button.on{background:#0b1f35;color:#fff;border-color:#0b1f35}#chips b{margin-inline-start:6px;color:#a9824c}
+.card{--c:#9aa0aa;--t:#eef0f3;background:#fff;border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 6px 20px #0b1f3512;border-inline-start:5px solid var(--c)}
+.card[data-s=review]{--c:#b8862f;--t:#fbf1dc}.card[data-s=submitted]{--c:#2f6db8;--t:#e5eefa}.card[data-s=ready]{--c:#6f52b5;--t:#efeafa}.card[data-s=approved],.card[data-s=done]{--c:#2e8b62;--t:#e4f4ec}.card[data-s=rejected]{--c:#c0453a;--t:#fbe9e7}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.tag{background:var(--t);color:var(--c);border-radius:20px;padding:2px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.sub{white-space:pre-line;overflow-wrap:anywhere;font-size:13.5px;color:#6b7280;margin:2px 0 6px}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1;min-width:0}
+select{background:#f8f7f3}
+button.save{background:#0b1f35;color:#fff;border-color:#0b1f35}
+a.b.wa{background:linear-gradient(135deg,#f0d796,#b98f45);border:0}
+#login{background:#fff;padding:18px;border-radius:20px;box-shadow:0 6px 20px #0b1f3512}#login button{background:#0b1f35;color:#fff}
+#msg{margin:14px 0;font-size:13.5px;text-align:center;color:#6b7280}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="apple-touch-icon.png" alt="Gabooye"><div><h1>قائمة الطلبات</h1><small>Gabooye Rights</small></div></header>
+<form id="login"><input id="key" type="password" placeholder="كلمة سر الإدارة" autocomplete="current-password"><div class="row"><button>دخول</button></div></form>
+<div id="app" hidden>
+<input id="q" type="search" placeholder="ابحث بالرقم أو الاسم">
+<div class="row"><button id="reload" type="button">تحديث</button><button id="out" type="button">خروج</button></div>
+<div id="chips"></div>
+<div id="list"></div>
+</div>
+<p id="msg" role="status"></p>
+<script>
+const $=i=>document.getElementById(i);
+const ST={review:'قيد المراجعة',approved:'معتمد'};
+let rows=[],key='',flt='';
+try{key=localStorage.getItem('gbkey')||''}catch(e){}
+const say=t=>$('msg').textContent=t;
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+function logout(){try{localStorage.removeItem('gbkey')}catch(e){}key='';rows=[];$('list').textContent='';$('app').hidden=true;$('login').hidden=false}
+async function load(){
+  say('جاري التحميل…');
+  try{
+    const r=await fetch('/api/list',{headers:{'x-admin-key':key}});
+    if(r.status===403){logout();return say('كلمة السر غلط')}
+    if(!r.ok)throw 0;
+    rows=(await r.json()).rows;
+    try{localStorage.setItem('gbkey',key)}catch(e){}
+    $('login').hidden=true;$('app').hidden=false;draw();
+  }catch(e){say('ما قدرنا نحمّل الطلبات، جرّب مرة ثانية')}
+}
+function draw(){
+  const q=$('q').value.trim().toLowerCase(),list=$('list');list.textContent='';
+  const chips=$('chips');chips.textContent='';
+  for(const[k,v]of[['','الكل'],...Object.entries(ST)]){const b=el('button',flt===k?'on':'',v);b.type='button';b.append(el('b','',String(rows.filter(o=>!k||o.state===k).length)));b.onclick=()=>{flt=k;draw()};chips.append(b)}
+  const found=rows.filter(o=>(!flt||o.state===flt)&&[o.no,o.name,o.details].join(' ').toLowerCase().includes(q));
+  say(found.length?'عدد الطلبات: '+found.length:'ما فيه طلبات');
+  for(const o of found){
+    const c=el('div','card'),top=el('div','top');c.dataset.s=o.state||'';
+    top.append(el('span','',o.no+(o.name?' · '+o.name:'')),el('span','tag',ST[o.state]||'بدون حالة'));
+    c.append(top,el('div','sub',[...String(o.details||'').split('\n').slice(0,4),o.at&&new Date(o.at).toLocaleDateString('en-GB')].filter(Boolean).join('\n')||'تفاصيله في Netlify'));
+    const links=el('div','row'),i=String(o.link||'').indexOf('#');
+    if(i>-1){const f=el('a','b wa',o.state==='approved'?'فتح النموذج':'فتح واعتماد');f.href='/'+o.link.slice(i);f.target='_blank';links.append(f);c.append(links)}
+    list.append(c);
+  }
+}
+$('login').onsubmit=e=>{e.preventDefault();key=$('key').value;$('key').value='';if(key)load()};
+$('q').oninput=draw;$('reload').onclick=load;$('out').onclick=()=>{logout();say('')};
+if(key)load();
+</script>
+</body>
+</html>

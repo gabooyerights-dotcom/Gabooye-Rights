@@ -929,6 +929,7 @@ body #cert.card #card .gb-no,body #cert.card #card .gb-date{top:47.806cqw}
 body #cert.card #card dd.gb-no,body #cert.card #card dd.gb-date{top:50.693cqw}
 body #cert.card #card .gb-by,body #cert.card #card .gb-date{inset-inline-start:61.201cqw}
 body #cert.card #card #cng{height:4.619cqw;padding:0;line-height:4.619cqw;font-size:2.079cqw;background:#b92320;z-index:3}
+body #out #cert.card.gb-ok{filter:none;user-select:auto}
 @media print{
 body #out #cert.card{background:linear-gradient(145deg,#1d3459,#14223f 50%,#0b172b)!important}
 body #out #cert.card #card .ch{padding:0!important}
@@ -949,6 +950,7 @@ const keys=["name","org","sub","by"];if(window.gbTitle)keys.push("title");keys.p
 const dt=$("cdl").querySelectorAll("dt"),dd=$("cdl").querySelectorAll("dd");
 keys.forEach((k,i)=>{dt[i].className="gb-"+k+(["name","org","title"].includes(k)?" gb-hide":"");dd[i].className="gb-"+k+(k==="org"?" gb-hide":"")});
 if(cl==="en")dt[2].textContent="Sub-tribe";
+if(/^\d{4}-/.test($("by").value))dt[3].textContent=["تاريخ الميلاد","Taariikhda dhalashada","Date of birth"][li(cl)];
 setTimeout(fit,200);
 if(!$("by").value)[...dt,...dd].filter(e=>e.classList.contains("gb-by")).forEach(e=>e.classList.add("gb-hide"))};
 const oldGb=window.gbCard;
@@ -958,7 +960,12 @@ const branch={MD:"Muuse Dhariyo",MB:"Madhibaan",HW:"Hawle",YB:"Yibir",TM:"Tumaal
 const name=o.name||document.querySelector("#mcard>b")?.textContent||"";
 const v=[...fields()].map(e=>e.id==="n"?name:e.id==="k"?branch:e.id==="by"?"":e.value);
 o={...o,link:"#d="+encodeURIComponent(JSON.stringify({v}))}}
-return oldGb(o,photo,L)};
+window.gbOld=true;let ok;try{ok=oldGb(o,photo,L)}finally{window.gbOld=false}$("cert").classList.toggle("gb-ok",ok&&o.state==="approved");return ok};
+const oldMode=setMode;setMode=m=>{$("cert").classList.remove("gb-ok");oldMode(m);$("by").type=window.gbOld||location.hash.startsWith("#d=")?"text":"date"};
+const by=$("by");["inputmode","pattern","maxlength"].forEach(n=>by.removeAttribute(n));by.type="date";by.min="1900-01-01";by.max=new Date().toLocaleDateString("en-CA");
+by.style.cssText="width:100%;font:inherit;padding:.6rem;border:1px solid #d9d4c9;border-radius:6px;background:#fff;color:#0b1f35";
+const dobLabel=()=>$("byl").textContent=["تاريخ الميلاد","Taariikhda dhalashada","Date of birth"][li(lang)];
+const oldLabels=extraLabels;extraLabels=function(){oldLabels();dobLabel()};dobLabel();
 })();
 </script>
 </body></html>

@@ -1,29 +1,91 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gabooye - حسابي</title>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gabooye</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box;margin:0}body{font-family:Tajawal,sans-serif;background:#f6f4ee;color:#0b1f35;max-width:520px;margin:auto;padding:0 14px 40px}
-header{margin:0 -14px 18px;padding:22px 18px;background:radial-gradient(120% 140% at 100% 0,#1d416b,#0b1f35 65%);color:#fff;border-radius:0 0 26px 26px;display:flex;gap:14px;align-items:center}header img{width:54px;height:54px;border-radius:50%;background:#fff}header a{margin-inline-start:auto;color:#d9b877}
-.box{background:#fff;border-radius:20px;padding:18px;margin-top:12px;box-shadow:0 6px 20px #0b1f3512}
-input,button{font:inherit;width:100%;min-height:48px;border-radius:14px;border:1px solid #e3ded2;padding:8px 14px;margin-top:10px;background:#fff}
-button{background:#0b1f35;color:#fff;font-weight:700;cursor:pointer}small{color:#6b7280;display:block}#msg{text-align:center;margin-top:14px;color:#c0453a}[hidden]{display:none!important}</style></head><body>
-<header><img src="apple-touch-icon.png" alt=""><div><h1>حسابي</h1></div><a href="/">الرئيسية</a></header>
-<form id="login" class="box"><input id="name" placeholder="الاسم (للحساب الجديد)" autocomplete="name"><input id="uid" type="text" inputmode="email" placeholder="الإيميل" autocomplete="username" required><input id="pw" type="password" placeholder="كلمة السر (8 خانات على الأقل)" autocomplete="current-password" required><button value="login">دخول</button><button value="register">حساب جديد</button><div id="cbox" hidden><small>أرسلنا رمز من 6 أرقام لإيميلك (شيك على Spam).</small><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق"><button value="verify">تأكيد الرمز</button></div><small>نسيت كلمة السر؟ تواصل مع إدارة Gabooye.</small></form>
-<main id="app" hidden><div class="box"><b id="hi"></b></div><div id="list"></div><button id="out">خروج</button></main><p id="msg"></p>
+<style>*{box-sizing:border-box;margin:0}
+body{font-family:Tajawal,sans-serif;background:#f3f1ea;color:#0b1f35;min-height:100vh;padding-bottom:40px}
+header{background:linear-gradient(165deg,#163657,#0b1f35 70%);color:#fff;text-align:center;padding:20px 20px 84px;border-bottom:3px solid #a9824c}
+header{position:relative}header>a{display:block;width:max-content;color:#e3c78d;text-decoration:none;font-weight:700;padding:6px 0}
+header img{width:84px;height:84px;border-radius:50%;background:#fff;border:3px solid #a9824c;margin-top:4px}
+h1{font-size:1.7rem;margin-top:12px}header p{color:#c9d4e0;margin-top:4px}
+form,main{max-width:420px;width:calc(100% - 32px);margin:-56px auto 0;position:relative;z-index:1}
+form,.box{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 12px 32px #0b1f351f}
+.box{margin-bottom:12px}
+#tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e6e1d6;margin-bottom:6px}
+#tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:#6b7280;margin:0}
+#tabs button[aria-selected=true]{color:#0b1f35;border-color:#a9824c}
+label{display:block;font-weight:700;font-size:.92rem;margin-top:14px}
+input,button{font:inherit;width:100%;min-height:50px;border-radius:12px;padding:8px 14px}
+input{border:1.5px solid #d9d4c9;background:#fbfaf7;margin-top:6px;text-align:start}
+button{border:0;background:#0b1f35;color:#fff;font-weight:700;cursor:pointer;margin-top:18px}
+:focus-visible{outline:3px solid #a9824c;outline-offset:2px}
+.pw{position:relative}.pw input{padding-inline-end:72px}
+.pw button{position:absolute;inset-inline-end:6px;top:12px;width:auto;min-height:38px;margin:0;background:none;color:#a9824c}
+#code{text-align:center;font-size:1.7rem;letter-spacing:10px;direction:ltr}
+.guest{display:block;text-align:center;margin-top:16px;padding:13px;border:1.5px solid #a9824c;border-radius:12px;color:#0b1f35;font-weight:700;text-decoration:none}
+.link,#again{background:none;color:#a9824c;margin-top:6px}
+small{color:#6b7280;display:block;margin-top:12px}
+#msg{text-align:center;margin:16px;color:#b3362b;font-weight:700}[hidden]{display:none!important}
+#lgc{position:absolute;top:16px;inset-inline-end:16px;width:2.8rem;height:2.8rem;border-radius:50%;border:2px solid #a9824c;background:#0b1f35;display:flex;align-items:center;justify-content:center}
+#lgc:focus-within{outline:3px solid #a9824c;outline-offset:2px}
+#lg{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}</style></head><body>
+<header><a href="/" data-t="home"></a><span id="lgc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lg" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="so">Soomaali</option></select></span>
+<img src="apple-touch-icon.png" alt="Gabooye"><h1 data-t="title"></h1><p data-t="sub"></p></header>
+<form id="login"><div id="tabs" role="tablist"><button type="button" role="tab" data-m="login" data-t="login" aria-selected="true"></button><button type="button" role="tab" data-m="register" data-t="signup" aria-selected="false"></button></div>
+<div id="fields"><label id="nl" hidden><span data-t="name"></span><input id="name" autocomplete="name"></label>
+<label><span data-t="email"></span><input id="uid" type="text" inputmode="email" autocomplete="username" required></label>
+<div id="pwbox"><label for="pw" id="pwl"></label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" id="eye"></button></div></div></div>
+<div id="cbox" hidden><label><span data-t="code"></span><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><small data-t="sent"></small></div>
+<button id="go" value="login"></button><button type="button" id="again" data-t="again" hidden></button>
+<button type="button" class="link" id="forgot" data-t="forgot"></button><button type="button" class="link" id="back" data-t="back" hidden></button><a class="guest" href="/" data-t="guest"></a></form>
+<main id="app" hidden><div class="box"><b id="hi"></b></div><div id="list"></div><button id="out" data-t="out"></button></main><p id="msg" role="status"></p>
 <script>
-const $=id=>document.getElementById(id);let s=null;try{s=JSON.parse(localStorage.getItem('gbacc'))}catch(e){}
+const $=id=>document.getElementById(id);const q=new URLSearchParams(location.search).get('next'),next=['f','b','m','d','c','k'].includes(q)?q:'';
+const K='home title sub login signup name email pass newpass code sent again forgot back guest out show hide send verify create change min hello view none review approved rejected nofile need e409 ecode e401 e410 e502 e400 e429 err'.split(' ');
+const L={en:['Home','My account','Track your requests and documents','Sign in','New account','Name','Email','Password','New password','Verification code','We sent a 6-digit code to your email. Check your spam folder too.','Send a new code','Forgot password?','Back to sign in','Continue as guest','Sign out','Show','Hide','Send code','Confirm code','Create account','Change password','At least 8 characters','Welcome ','View and download','No requests yet.','Under review','Approved','Rejected','Could not open the file','Sign in to continue your request','This account already exists. Sign in instead.','Wrong code','Wrong email or password','The code expired. Send a new one.','We could not send the email. Try again shortly.','Check your email. Password needs 8 characters or more.','Too many tries. Wait a minute.','Something went wrong'],
+ar:['الرئيسية','حسابي','تابع طلباتك ووثائقك','دخول','حساب جديد','الاسم','الإيميل','كلمة السر','كلمة السر الجديدة','رمز التحقق','أرسلنا رمز من 6 أرقام لإيميلك. شيك على Spam.','إرسال رمز جديد','نسيت كلمة السر؟','رجوع لتسجيل الدخول','الدخول كزائر','خروج','إظهار','إخفاء','أرسل الرمز','تأكيد الرمز','إنشاء الحساب','تغيير كلمة السر','8 خانات على الأقل','أهلاً ','عرض وتنزيل','ما فيه طلبات للحين.','قيد المراجعة','معتمد','مرفوض','ما قدرنا نفتح الملف','سجّل دخولك عشان تكمل طلبك','الحساب موجود، اضغط دخول','الرمز غلط','البيانات غلط','انتهى الرمز، اضغط إرسال رمز جديد','ما قدرنا نرسل الإيميل، حاول بعد شوي','تأكد من الإيميل، وكلمة السر 8 خانات على الأقل','محاولات كثيرة، انتظر دقيقة','صار خطأ'],
+so:['Bogga hore','Akoonkayga','La soco codsiyadaada iyo dukumentiyadaada','Soo gal','Akoon cusub','Magaca','Iimaylka','Furaha sirta','Fure cusub','Koodhka xaqiijinta','Koodh 6 lambar ah ayaan iimaylkaaga u dirnay. Eeg Spam-ka.','Dir koodh cusub','Ma hilmaantay furaha?','Ku noqo soo galidda','Marti ahaan u gal','Ka bax','Tus','Qari','Dir koodhka','Xaqiiji koodhka','Samee akoon','Beddel furaha','Ugu yaraan 8 xaraf','Soo dhawoow ','Eeg oo soo deji','Weli codsi ma jiro.','Waa la eegayaa','Waa la ansixiyay','Waa la diiday','Faylka lama furi karo','Soo gal si aad codsigaaga u sii wadato','Akoonku wuu jiraa. Soo gal.','Koodhku waa khalad','Iimaylka ama furaha waa khalad','Koodhkii wuu dhacay. Dir mid cusub.','Iimaylka lama diri karin. Mar kale isku day.','Hubi iimaylka. Furuhu waa inuu ahaado 8 ama ka badan.','Isku dayo badan. Sug daqiiqad.','Khalad ayaa dhacay']};
+let lang='en',cur='login',s=null;try{lang=L[localStorage.getItem('gblang')]?localStorage.getItem('gblang'):'en';s=JSON.parse(localStorage.getItem('gbacc'))}catch(e){}
+const t=k=>L[lang][K.indexOf(k)];
 const api=body=>fetch('/api/account',{method:'POST',body:JSON.stringify(body)});
-const el=(t,c,x)=>{const e=document.createElement(t);e.className=c||'';if(x)e.textContent=x;return e};
-function out(){s=null;try{localStorage.removeItem('gbacc')}catch(e){}$('app').hidden=true;$('login').hidden=false}
+const el=(tag,c,x)=>{const e=document.createElement(tag);e.className=c||'';if(x)e.textContent=x;return e};
+function draw(){const h=document.documentElement;h.lang=lang;h.dir=lang==='ar'?'rtl':'ltr';$('lg').value=lang;document.title='Gabooye - '+t('title');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));mode(cur)}
+function mode(m){cur=m;const c=m==='verify',r=m==='register',f=m==='forgot',n=m==='reset',main=m==='login'||r;$('go').value=n?'resetpw':m;$('go').textContent=t({login:'login',register:'create',verify:'verify',forgot:'send',reset:'change'}[m]);
+$('fields').hidden=c;$('tabs').hidden=!main;$('cbox').hidden=$('again').hidden=!(c||n);$('nl').hidden=!r;$('pwbox').hidden=f;$('pw').required=!f;$('pwl').textContent=t(n?'newpass':'pass');$('uid').readOnly=n;$('back').hidden=main;$('forgot').hidden=m!=='login';$('pw').placeholder=r||n?t('min'):'';$('eye').textContent=t($('pw').type==='password'?'show':'hide');$('msg').textContent='';
+document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m))}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>mode(b.dataset.m));
+$('eye').onclick=()=>{const h=$('pw').type==='password';$('pw').type=h?'text':'password';$('eye').textContent=t(h?'hide':'show')};
+$('again').onclick=()=>{const v=$('go').value;$('go').value=v==='resetpw'?'forgot':'register';$('login').requestSubmit($('go'));$('go').value=v};
+$('forgot').onclick=()=>{$('pw').value='';mode('forgot')};
+$('back').onclick=()=>{$('pw').value='';$('code').value='';mode('login')};
+function out(){s=null;try{localStorage.removeItem('gbacc')}catch(e){}$('app').hidden=true;$('login').hidden=false;mode('login')}
 async function load(){if(!s)return;const r=await api({action:'me',...s});if(!r.ok)return out();const u=await r.json();
-$('login').hidden=true;$('app').hidden=false;$('hi').textContent='أهلاً '+(u.name||'');const list=$('list');list.textContent='';
-for(const d of u.docs.slice().reverse()){const c=el('div','box'),b=el('button','','عرض وتنزيل');c.append(el('b','',d.title),el('small','',[d.no,new Date(d.at).toLocaleDateString('en-GB')].filter(Boolean).join(' · ')),b);
-b.onclick=async()=>{b.disabled=true;const f=await api({action:'file',doc:d.id,...s});b.disabled=false;if(!f.ok)return $('msg').textContent='ما قدرنا نفتح الملف';
+$('login').hidden=true;$('app').hidden=false;$('hi').textContent=t('hello')+(u.name||'');const list=$('list');list.textContent='';
+for(const d of u.docs.slice().reverse()){const c=el('div','box'),b=el('button','',t('view'));c.append(el('b','',d.title),el('small','',[d.no,new Date(d.at).toLocaleDateString('en-GB')].filter(Boolean).join(' · ')),b);
+b.onclick=async()=>{b.disabled=true;const f=await api({action:'file',doc:d.id,...s});b.disabled=false;if(!f.ok)return $('msg').textContent=t('nofile');
 const a=el('a');a.href=URL.createObjectURL(await f.blob());a.download=(d.no||'gabooye')+'.'+(d.type.includes('pdf')?'pdf':d.type.split('/')[1]);a.click()};list.append(c)}
-const ST={review:'قيد المراجعة',approved:'معتمد',rejected:'مرفوض'};for(const o of u.orders.slice().reverse()){const c=el('div','box');c.append(el('b','',o.no),el('small','',ST[o.state]));list.append(c)}
-if(!u.docs.length&&!u.orders.length)list.append(el('div','box','ما فيه طلبات للحين.'))}
+for(const o of u.orders.slice().reverse()){const c=el('div','box');c.append(el('b','',o.no),el('small','',t(o.state)));list.append(c)}
+if(!u.docs.length&&!u.orders.length)list.append(el('div','box',t('none')))}
 $('login').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';const action=e.submitter?.value||'login';
 const r=await api({action,id:$('uid').value,password:$('pw').value,name:$('name').value,code:$('code').value});
-if(!r.ok)return $('msg').textContent={409:'الحساب موجود، اضغط دخول',401:action==='verify'?'الرمز غلط':'البيانات غلط',410:'انتهى الرمز، اضغط حساب جديد مرة ثانية',502:'ما قدرنا نرسل الإيميل، حاول بعد شوي',400:'تأكد من الإيميل أو الرقم، وكلمة السر 8 خانات على الأقل',429:'محاولات كثيرة، انتظر دقيقة'}[r.status]||'صار خطأ';
-const j=await r.json();if(j.sent){$('cbox').hidden=false;$('code').focus();return}
-s=j;try{localStorage.setItem('gbacc',JSON.stringify(s))}catch(x){}load()};
-$('out').onclick=out;load();
-</script></body></html>
+if(!r.ok){const k={409:'e409',401:action==='verify'||action==='resetpw'?'ecode':'e401',410:'e410',502:'e502',400:'e400',429:'e429'}[r.status]||'err';return $('msg').textContent=t(k)}
+const j=await r.json();if(j.sent){mode(action==='forgot'?'reset':'verify');$('code').value='';$('code').focus();return}
+s=j;try{localStorage.setItem('gbacc',JSON.stringify(s))}catch(x){}location.replace(next?'/?open='+next:'/')};
+$('lg').onchange=()=>{lang=$('lg').value;try{localStorage.setItem('gblang',lang)}catch(e){}draw();load()};
+$('out').onclick=out;draw();load();if(next&&!s)$('msg').textContent=t('need');
+</script><style>#lgc{cursor:pointer}#lgc #lg{pointer-events:none}
+#lsheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:#0b1f3599;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#lsheet[hidden]{display:none!important}
+#lsheet>div{width:100%;max-width:440px;background:#fff;border-top:3px solid #a9824c;border-radius:24px 24px 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:lup .22s ease-out}
+#lsheet i{display:block;width:44px;height:4px;border-radius:4px;background:#d9d4c9;margin:0 auto 14px}
+#lsheet button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin:8px 0 0;padding:0 18px;border-radius:14px;border:1.5px solid #e6e1d6;background:#fff;color:#0b1f35;font:700 1.1rem Tajawal,system-ui,sans-serif;cursor:pointer}
+#lsheet button[aria-checked=true]{background:#0b1f35;border-color:#0b1f35;color:#fff}
+#lsheet button[aria-checked=true]::after{content:"✓";color:#e3c78d}
+@keyframes lup{from{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){#lsheet>div{animation:none}}@media print{#lsheet{display:none!important}}</style>
+<script>(()=>{const g=document.getElementById("lg"),c=document.getElementById("lgc");if(!g||!c)return;
+const w=document.createElement("div");w.id="lsheet";w.hidden=true;w.dir="ltr";const p=document.createElement("div");p.setAttribute("role","menu");p.append(document.createElement("i"));w.append(p);document.body.append(w);
+const shut=()=>{w.hidden=true;c.focus()};
+const bs=[["en","English"],["ar","العربية"],["so","Soomaali"]].map(([v,n])=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","menuitemradio");b.textContent=n;b.onclick=()=>{g.value=v;g.dispatchEvent(new Event("change",{bubbles:true}));shut()};p.append(b);return[v,b]});
+const open=()=>{bs.forEach(([v,b])=>b.setAttribute("aria-checked",g.value===v));w.hidden=false;(bs.find(([v])=>v===g.value)||bs[0])[1].focus()};
+g.tabIndex=-1;c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Language");
+c.onclick=open;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+w.onclick=e=>{if(e.target===w)shut()};addEventListener("keydown",e=>{if(e.key==="Escape"&&!w.hidden)shut()})})()</script>
+</body></html>

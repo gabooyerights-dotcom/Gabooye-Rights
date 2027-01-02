@@ -498,7 +498,7 @@ const shrink=f=>new Promise(ok=>{if(!f.type.startsWith("image/"))return ok(f);co
 const M=(ar,so,en)=>({ar,so,en})[lang];
 function done_(){sent=true;$("msg").textContent=M("وصل طلبك إلى اللجنة. رقم طلبك: ","Codsigaagu wuu gaadhay guddiga. Lambarkaaga: ","The committee has received your request. Your number: ")+$("no").textContent;$("req").textContent=M("تابع طلبك عبر واتساب","Kala soco codsigaaga WhatsApp","Follow up on WhatsApp")}
 $("rvok").onclick=async e=>{if(!$("adm").hidden){local(e);return}const b=$("rvok");b.disabled=true;$("rvp").textContent=M("جاري الإرسال…","Waa la dirayaa…","Sending…");
-try{let fd_ses="";const ses=localStorage.getItem("gbacc");if(!ses){alert(M("سجّل دخولك أولاً، ثم ارجع واضغط إرسال.","Marka hore gal akoonkaaga, kadib soo noqo oo dir.","Please sign in first, then come back and send."));window.open("account.html","_blank");throw 0}fd_ses=ses;const br=$("k").value;if(!held||held.br!==br){const r=await fetch("/api/next",{method:"POST",body:JSON.stringify({branch:br})});if(!r.ok)throw 0;held={br,no:(await r.json()).no}}
+try{let fd_ses="";const ses=localStorage.getItem("gbacc");if(!ses){alert(M("سجّل دخولك أولاً، ثم ارجع واضغط إرسال.","Marka hore gal akoonkaaga, kadib soo noqo oo dir.","Please sign in first, then come back and send."));window.open("account.html","_blank");throw 0}fd_ses=ses;const br=$("k").value;if(!held||held.br!==br){const r=await fetch("/api/next",{method:"POST",body:JSON.stringify({branch:br,session:ses})});if(r.status===401){localStorage.removeItem("gbacc");location.href="account.html?next="+mode}if(!r.ok)throw 0;held={br,no:(await r.json()).no}}
 const fd=new FormData();fd.set("form-name","request");fd.set("number",held.no);fd.set("type",mode);fd.set("language",cl);fd.set("session",fd_ses);
 fd.set("details",[...$("rvl").querySelectorAll("dt")].filter(d=>!d.hidden).map(d=>d.textContent+": "+d.nextElementSibling.textContent).join("\n"));
 const data={m:mode,cl,no:held.no,v:fields().map(x=>x.value)};fd.set("link",location.origin+location.pathname+"#d="+encodeURIComponent(JSON.stringify(data)));
@@ -746,5 +746,51 @@ new MutationObserver(()=>{const m=I("apmsg").textContent;if(m&&d.body.classList.
 const sync=()=>{const open=!adm.hidden,on=(open||!I("admx").hidden)&&!I("out").hidden,was=d.body.classList.contains("cmt");d.body.classList.toggle("cmt",on);d.body.classList.toggle("lck",on&&!open);if(!open)pw.value=pw.value&&on?pw.value:"";if(on){const w=mode==="m";btn.ph2.hidden=!w;btn.ph1.textContent=w?"صورة الزوج":"الصورة";btn.ph1.hidden=mode==="d";if(!was)setTimeout(()=>I("cert").scrollIntoView({block:"start"}),50)}};
 const pw=d.createElement("input");pw.id="cpw";pw.type="password";pw.placeholder="كلمة سر اللجنة";pw.setAttribute("aria-label","كلمة سر اللجنة");const go=d.createElement("button");go.type="button";go.id="cgo";go.textContent="فتح";
 const unlock=()=>{I("akey").value=pw.value;I("unlk").click()};go.onclick=unlock;pw.onkeydown=e=>{if(e.key==="Enter")unlock()};bar.prepend(pw,go);sync();
-[adm,I("admx"),I("out")].forEach(e=>new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:["hidden"]}))})()</script><a href="account.html" style="position:fixed;bottom:16px;inset-inline-start:16px;z-index:30;background:#0b1f35;color:#fff;border:1px solid #a9824c;border-radius:30px;padding:10px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 16px #0004">حسابي · Akoonkayga</a>
+[adm,I("admx"),I("out")].forEach(e=>new MutationObserver(sync).observe(e,{attributes:true,attributeFilter:["hidden"]}))})()</script><a id="ub" href="account.html" aria-label="حسابي · Akoonkayga"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></a>
+<style>#ubox{justify-self:end;display:flex;align-items:center;gap:.4rem}
+#ub{display:flex;align-items:center;justify-content:center;width:2.8rem;height:2.8rem;flex:none;border-radius:50%;background:linear-gradient(150deg,#14304f,#0b1f35);color:#fff;border:2px solid #a9824c;box-shadow:0 6px 16px #0b1f3540}
+#lgc{position:relative;display:flex;align-items:center;justify-content:center;width:2.8rem;height:2.8rem;flex:none;border-radius:50%;background:linear-gradient(150deg,#14304f,#0b1f35);border:2px solid #a9824c;box-shadow:0 6px 16px #0b1f3540}
+#lgc:focus-within{outline:3px solid #a9824c;outline-offset:2px}
+#lgc #lg{position:absolute!important;inset:0;width:100%!important;height:100%;max-width:none;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px}
+@media print{#ub,#lgc{display:none!important}}</style>
+<script>(()=>{const hd=document.querySelector("header"),l=document.getElementById("lg"),u=document.getElementById("ub"),w=document.createElement("div");w.id="ubox";if(l&&l.parentNode===hd){l.before(w);const c=document.createElement("span");c.id="lgc";c.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>';c.append(l);w.append(c,u)}else{w.append(u);hd.append(w)}})()</script>
+<script>(()=>{const ok=()=>{try{return Number(JSON.parse(localStorage.getItem("gbacc")).token.split(".")[0])>Date.now()}catch(e){return false}};
+const real=setMode;setMode=m=>{if(!ok()){location.href="account.html?next="+m;return}real(m)};
+const m=new URLSearchParams(location.search).get("open");if(["f","b","m","d","c","k"].includes(m)&&ok()){history.replaceState(null,"","/");setMode(m)}})()</script><script>(()=>{const g=document.getElementById("lg");g.addEventListener("change",()=>{try{localStorage.setItem("gblang",g.value)}catch(e){}});
+let v;try{v=localStorage.getItem("gblang")}catch(e){}if(v==="ar"||v==="so"){g.value=v;g.dispatchEvent(new Event("change",{bubbles:true}))}})()</script><style>#lgc{cursor:pointer}#lgc #lg{pointer-events:none}
+#lsheet{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center;background:#0b1f3599;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#lsheet[hidden]{display:none!important}
+#lsheet>div{width:100%;max-width:440px;background:#fff;border-top:3px solid #a9824c;border-radius:24px 24px 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:lup .22s ease-out}
+#lsheet i{display:block;width:44px;height:4px;border-radius:4px;background:#d9d4c9;margin:0 auto 14px}
+#lsheet button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;margin:8px 0 0;padding:0 18px;border-radius:14px;border:1.5px solid #e6e1d6;background:#fff;color:#0b1f35;font:700 1.1rem Tajawal,system-ui,sans-serif;cursor:pointer}
+#lsheet button[aria-checked=true]{background:#0b1f35;border-color:#0b1f35;color:#fff}
+#lsheet button[aria-checked=true]::after{content:"✓";color:#e3c78d}
+@keyframes lup{from{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){#lsheet>div{animation:none}}@media print{#lsheet{display:none!important}}</style>
+<script>(()=>{const g=document.getElementById("lg"),c=document.getElementById("lgc");if(!g||!c)return;
+const w=document.createElement("div");w.id="lsheet";w.hidden=true;w.dir="ltr";const p=document.createElement("div");p.setAttribute("role","menu");p.append(document.createElement("i"));w.append(p);document.body.append(w);
+const shut=()=>{w.hidden=true;c.focus()};
+const bs=[["en","English"],["ar","العربية"],["so","Soomaali"]].map(([v,n])=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","menuitemradio");b.textContent=n;b.onclick=()=>{g.value=v;g.dispatchEvent(new Event("change",{bubbles:true}));shut()};p.append(b);return[v,b]});
+const open=()=>{bs.forEach(([v,b])=>b.setAttribute("aria-checked",g.value===v));w.hidden=false;(bs.find(([v])=>v===g.value)||bs[0])[1].focus()};
+g.tabIndex=-1;c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Language");
+c.onclick=open;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+w.onclick=e=>{if(e.target===w)shut()};addEventListener("keydown",e=>{if(e.key==="Escape"&&!w.hidden)shut()})})()</script>
+<style>#mcard{margin:0 0 18px;padding:18px;border-radius:18px;background:linear-gradient(150deg,#163657,#0b1f35 70%);border:2px solid #a9824c;color:#fff;text-align:start;box-shadow:0 10px 24px #0b1f3540}
+#mcard[hidden]{display:none!important}#mcard small{display:block;color:#e3c78d;font-size:.85rem}#mcard b{display:block;font-size:1.35rem;margin:6px 0}
+#mcard .st{display:inline-block;border:1px solid #a9824c;border-radius:20px;padding:3px 12px;font-size:.85rem;margin-inline-start:8px}
+#mcard button{display:block;width:100%;margin:12px 0 0;min-height:46px;border:0;border-radius:12px;background:#e3c78d;color:#0b1f35;font:inherit;font-weight:700;cursor:pointer}
+@media print{#mcard{display:none!important}}</style>
+<script>(()=>{const home=document.getElementById("home");let s;try{s=JSON.parse(localStorage.getItem("gbacc"))}catch(e){}if(!home||!s)return;
+const T={en:["Gabooye membership","Member","Under review","Show my card","Get your membership card","Apply now","Could not open the card"],ar:["عضوية Gabooye","عضو","قيد المراجعة","عرض بطاقتي","احصل على بطاقة العضوية","قدّم الآن","ما قدرنا نفتح البطاقة"],so:["Xubinnimada Gabooye","Xubin","Waa la eegayaa","Tus kaadhkayga","Hel kaadhka xubinnimada","Codso hadda","Kaadhka lama furi karo"]};
+const api=b=>fetch("/api/account",{method:"POST",body:JSON.stringify({...b,...s})});
+const box=document.createElement("section");box.id="mcard";box.hidden=true;home.prepend(box);let u;
+const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;box.append(e);return e};
+function draw(){if(!u)return;const t=T[document.documentElement.lang]||T.en;box.textContent="";box.hidden=false;add("small",t[0]);
+const mine=u.orders.filter(o=>o.mode==="k"&&o.state!=="rejected"),o=mine.filter(o=>o.state==="approved").pop()||mine.pop();
+if(!o){add("b",u.name||s.id);add("span",{en:"Registered account",ar:"حساب مسجل",so:"Akoon diiwaangashan"}[document.documentElement.lang]||"Registered account","st");const b=add("button",t[5]);b.textContent=t[4];b.type="button";b.onclick=()=>setMode("k");return}
+add("b",o.name||u.name||"");add("bdi",o.no);add("span",t[o.state==="approved"?1:2],"st");
+const d=o.state==="approved"&&u.docs.filter(d=>d.no===o.no).pop();if(!d)return;
+const b=add("button",t[3]);b.type="button";b.onclick=async()=>{b.disabled=true;const r=await api({action:"file",doc:d.id});b.disabled=false;if(!r.ok)return alert(t[6]);
+const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=o.no+"."+(d.type.includes("pdf")?"pdf":d.type.split("/")[1]);a.click()}}
+api({action:"me"}).then(r=>r.ok?r.json():null).then(j=>{u=j;draw()}).catch(()=>{});
+document.getElementById("lg").addEventListener("change",()=>setTimeout(draw,60))})()</script>
 </body></html>

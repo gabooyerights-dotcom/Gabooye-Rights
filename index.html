@@ -375,6 +375,7 @@ document.querySelector("#cert h3").textContent=title;$("ctt").textContent=title;
 const f=$("photo").files[0];if(f)$("cph").src=URL.createObjectURL(f);
 const end=new Date();end.setFullYear(end.getFullYear()+1);
 const rows=[[["الاسم","Magaca","Name"][x],$("n").value,"who"],[S[7],$("k").value],[["رقم العضوية","Lambarka xubinta","Member No."][x],"","cno"],[["تاريخ الإصدار","Taariikhda la bixiyay","Date of issue"][x],new Date().toLocaleDateString("en-CA")]];
+if(window.gbTitle)rows.splice(rows.length-2,0,[["المسمى","Jagada","Title"][x],window.gbTitle[cl]||window.gbTitle.ar||""]);
 const dl=$("cdl");dl.textContent="";rows.forEach(([a,b,id])=>{const d=document.createElement("dt"),e=document.createElement("dd");d.textContent=a;e.textContent=b;if(id==="who")e.className="who";if(id==="cno")e.id="cno";dl.append(d,e)});
 $("cng").textContent=["هذه ليست وثيقة حكومية","Tani ma aha dukumiinti dawladeed","Not a government document"][x];
 setTimeout(()=>{$("cno").textContent=$("no").textContent})}
@@ -391,6 +392,7 @@ const title=["بطاقة عضوية","Kaadhka Xubinnimada","Membership Card"][x]
 document.querySelector("#cert h3").textContent=title;$("ctt").textContent=title;
 const f=$("photo").files[0];if(f)$("cph").src=URL.createObjectURL(f);
 const rows=[[["الاسم الكامل","Magaca oo buuxa","Full name"][x],$("n").value,"who"],[["المنظمة","Ururka","Organization"][x],"Gabooye Rights"],[C[cl][7],$("k").value],[["سنة الميلاد","Sanadka dhalashada","Year of birth"][x],$("by").value],[["رقم العضوية","Lambarka xubinta","Member No."][x],"","cno"],[["تاريخ الإصدار","Taariikhda la bixiyay","Date of issue"][x],new Date().toLocaleDateString("en-CA")]];
+if(window.gbTitle)rows.splice(rows.length-2,0,[["المسمى","Jagada","Title"][x],window.gbTitle[cl]||window.gbTitle.ar||""]);
 const dl=$("cdl");dl.textContent="";rows.forEach(([a,b,id])=>{const d=document.createElement("dt"),e=document.createElement("dd");d.textContent=a;e.textContent=b;if(id==="who")e.className="who";if(id==="cno")e.id="cno";dl.append(d,e)});
 $("cng").textContent=["هذه ليست بطاقة حكومية","Tani ma aha kaadh dawladeed","This is not a government card"][x];
 setTimeout(()=>{$("cno").textContent=$("no").textContent;barcode($("no").textContent)})};
@@ -505,7 +507,7 @@ const data={m:mode,cl,no:held.no,v:fields().map(x=>x.value)};fd.set("link",locat
 let size=0;for(const id of ["doc","photo","doc2","photo2"]){const el=$(id);if(el&&!el.disabled&&el.files[0]){const f=await shrink(el.files[0]);size+=f.size;fd.set(id,f)}}
 if(size>7.5e6){$("rvp").textContent=M("الملفات كبيرة. ارفع صوراً أو ملف PDF أصغر.","Faylasha aad bay u waaweyn yihiin.","Files are too large. Upload smaller ones.");return}
 const res=await fetch("/",{method:"POST",body:fd});if(!res.ok)throw 0;
-local(e);$("no").textContent=held.no;if(mode==="k"){$("cno").textContent=held.no;barcode(held.no)}held=null;done_()}
+window.gbSave(mode,held.no);local(e);$("no").textContent=held.no;if(mode==="k"){$("cno").textContent=held.no;barcode(held.no)}held=null;done_()}
 catch(x){$("rvp").textContent=M("تعذر الإرسال. تأكد من الإنترنت وحاول مرة ثانية.","Lama diri karin. Mar kale isku day.","Could not send. Check your connection and try again.")}
 finally{b.disabled=false}};
 const lblN=extraLabels;extraLabels=function(){lblN();if(sent)done_()};
@@ -513,7 +515,7 @@ $("back").addEventListener("click",()=>{sent=false});
 document.querySelectorAll("[data-ph]").forEach(i=>i.onchange=()=>{const f=i.files[0];if(!f)return;const two=i.dataset.ph==="2",box=two?fp2:fp;swapBg(f,"#0b2a55").then(u=>{box.firstChild.src=u});if(!two)swapBg(f,"#ffffff").then(u=>{$("cph").src=u})});
 function openRequest(){if(!location.hash.startsWith("#d="))return;let d;try{d=JSON.parse(decodeURIComponent(location.hash.slice(3)))}catch(x){return}
 if(!["f","k","b","m","d","c"].includes(d.m))return;setMode(d.m);d.v.forEach((v,i)=>{const el=fields()[i];if(!el)return;el.value=v;el.dispatchEvent(new Event("change",{bubbles:true}))});
-cl=["ar","so","en"].includes(d.cl)?d.cl:"ar";done=true;$("admx").hidden=false;$("f").hidden=true;$("out").hidden=false;render();$("no").textContent=d.no;$("dt").textContent=new Date().toLocaleDateString("en-CA");$("msg").textContent="";if(d.m==="k")setTimeout(()=>{$("cno").textContent=d.no;barcode(d.no)},50)}
+cl=["ar","so","en"].includes(d.cl)?d.cl:"ar";window.gbTitle=d.t&&typeof d.t==="object"?d.t:null;done=true;$("admx").hidden=false;$("f").hidden=true;$("out").hidden=false;render();$("no").textContent=d.no;$("dt").textContent=new Date().toLocaleDateString("en-CA");$("msg").textContent="";if(d.m==="k")setTimeout(()=>{$("cno").textContent=d.no;barcode(d.no)},50)}
 document.querySelector('[data-img="sig"]').onchange=function(){const f=this.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,1200/im.width);c.width=im.width*k;c.height=im.height*k;const g=c.getContext("2d");g.drawImage(im,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height).data;
 let x0=c.width,y0=c.height,x1=0,y1=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){const n=(y*c.width+x)*4;if(d[n+3]>60&&d[n]+d[n+1]+d[n+2]<600){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}}
 const o=document.createElement("canvas");if(x1>x0&&y1>y0){o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height)}else{o.width=c.width;o.height=c.height;o.getContext("2d").drawImage(c,0,0)}
@@ -546,6 +548,10 @@ const en=cl==="en",so=cl==="so",type=mode==="k"?$("ctt").textContent:document.qu
 for(const el of [$("no"),document.querySelector("#cert h3"),$("ctt")])new MutationObserver(fileTitle).observe(el,{childList:true,characterData:true,subtree:true});
 new MutationObserver(fileTitle).observe($("out"),{attributes:true,attributeFilter:["hidden"]});
 openRequest();addEventListener("hashchange",openRequest);
+(async()=>{let k="",d;try{k=sessionStorage.getItem("gbadm")||"";d=JSON.parse(decodeURIComponent(location.hash.slice(3)))}catch(e){}
+if(!k||!d||d.m!=="k"||!location.hash.startsWith("#d="))return;
+const r=await fetch("/api/photo",{method:"POST",headers:{"x-admin-key":k},body:JSON.stringify({no:d.no})}).catch(()=>null);
+const j=r&&r.ok?await r.json():null;if(j&&/^data:image\/jpeg;base64,/.test(j.img))$("cph").src=j.img})();
 $("appr").onclick=async()=>{const say=x=>$("apmsg").textContent=x;say("…");
 try{const x=await fetch("/api/verify",{method:"POST",body:JSON.stringify({key:$("akey").value,no:$("no").textContent,name:$("n").value,type:mode==="k"?$("ctt").textContent:document.querySelector("#cert h3").textContent})});
 say(x.ok?"تم الاعتماد ✓ "+$("no").textContent:x.status===401?"كلمة السر غلط":"تعذر الاعتماد ("+x.status+")")}catch(e){say("تعذر الاعتماد. تأكد من الإنترنت.")}};
@@ -778,16 +784,39 @@ w.onclick=e=>{if(e.target===w)shut()};addEventListener("keydown",e=>{if(e.key===
 #mcard[hidden]{display:none!important}#mcard small{display:block;color:#e3c78d;font-size:.85rem}#mcard b{display:block;font-size:1.35rem;margin:6px 0}
 #mcard .st{display:inline-block;border:1px solid #a9824c;border-radius:20px;padding:3px 12px;font-size:.85rem;margin-inline-start:8px}
 #mcard button{display:block;width:100%;margin:12px 0 0;min-height:46px;border:0;border-radius:12px;background:#e3c78d;color:#0b1f35;font:inherit;font-weight:700;cursor:pointer}
+#mcard{position:relative}#mcard:has(.mpic)>small,#mcard:has(.mpic)>b,#mcard:has(.mpic)>bdi{padding-inline-end:112px;overflow-wrap:anywhere}#mcard>b,#mcard>small{box-sizing:border-box}
+#mcard .mpic{position:absolute;top:16px;inset-inline-end:16px;width:92px;height:120px;margin:0;border-radius:8px;border:2px solid #a9824c;background:#eee;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#mcard .mpic img{width:100%;height:100%;border-radius:6px;object-fit:cover}
+#mcard .mpic input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}
+#mcard .mpic i{position:absolute;bottom:0;inset-inline-start:0;width:26px;height:26px;border-radius:50%;background:#e3c78d;color:#0b1f35;font:700 20px/26px sans-serif;text-align:center}
 @media print{#mcard{display:none!important}}</style>
+<script>
+window.gbSquare=async f=>{let u="";try{u=await swapBg(f,"#ffffff")}catch(e){}const src=u||URL.createObjectURL(f);
+return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=345;c.height=450;const k=Math.max(345/im.width,450/im.height),w=345/k,h=450/k;c.getContext("2d").drawImage(im,(im.width-w)/2,(im.height-h)/2,w,h,0,0,345,450);ok(c.toDataURL("image/jpeg",.85))};im.onerror=no;im.src=src})};
+window.gbSave=(mode,no)=>{if(mode!=="k")return;const f=document.getElementById("photo").files[0];if(!f)return;
+window.gbSquare(f).then(img=>{try{localStorage.setItem("gbpic:"+no,img)}catch(e){}
+const send=()=>fetch("/api/photo",{method:"POST",body:JSON.stringify({...JSON.parse(localStorage.getItem("gbacc")),no,img,replace:true})});
+send().then(r=>{if(!r.ok)setTimeout(send,5000)}).catch(()=>{})}).catch(()=>{})};
+</script>
 <script>(()=>{const home=document.getElementById("home");let s;try{s=JSON.parse(localStorage.getItem("gbacc"))}catch(e){}if(!home||!s)return;
 const T={en:["Gabooye membership","Member","Under review","Show my card","Get your membership card","Apply now","Could not open the card"],ar:["عضوية Gabooye","عضو","قيد المراجعة","عرض بطاقتي","احصل على بطاقة العضوية","قدّم الآن","ما قدرنا نفتح البطاقة"],so:["Xubinnimada Gabooye","Xubin","Waa la eegayaa","Tus kaadhkayga","Hel kaadhka xubinnimada","Codso hadda","Kaadhka lama furi karo"]};
 const api=b=>fetch("/api/account",{method:"POST",body:JSON.stringify({...b,...s})});
 const box=document.createElement("section");box.id="mcard";box.hidden=true;home.prepend(box);let u;
 const add=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;box.append(e);return e};
+const pics={};
+const photo=b=>fetch("/api/photo",{method:"POST",body:JSON.stringify({...s,...b})}).then(r=>r.ok?r.json():null).catch(()=>null);
+function pic(no){const l=add("label","","mpic");l.setAttribute("aria-label",{ar:"صورتك",so:"Sawirkaaga",en:"Your photo"}[document.documentElement.lang]||"Your photo");
+let v=pics[no]||"";try{v=v||localStorage.getItem("gbpic:"+no)||""}catch(e){}
+if(v){const img=document.createElement("img");img.alt="";img.src=v;l.append(img)}
+else l.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#a9824c" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>');
+if(pics[no]===undefined){pics[no]=v;photo({no}).then(j=>{if(!j)return;if(j.img){pics[no]=j.img;draw()}else if(v)photo({no,img:v})})}
+if(v)return;
+l.insertAdjacentHTML("beforeend","<i>+</i>");const inp=document.createElement("input");inp.type="file";inp.accept="image/*";l.append(inp);
+inp.onchange=()=>{const f=inp.files[0];if(f)window.gbSquare(f).then(d=>{pics[no]=d;try{localStorage.setItem("gbpic:"+no,d)}catch(e){}photo({no,img:d});draw()})}}
 function draw(){if(!u)return;const t=T[document.documentElement.lang]||T.en;box.textContent="";box.hidden=false;add("small",t[0]);
 const mine=u.orders.filter(o=>o.mode==="k"&&o.state!=="rejected"),o=mine.filter(o=>o.state==="approved").pop()||mine.pop();
 if(!o){add("b",u.name||s.id);add("span",{en:"Registered account",ar:"حساب مسجل",so:"Akoon diiwaangashan"}[document.documentElement.lang]||"Registered account","st");const b=add("button",t[5]);b.textContent=t[4];b.type="button";b.onclick=()=>setMode("k");return}
-add("b",o.name||u.name||"");add("bdi",o.no);add("span",t[o.state==="approved"?1:2],"st");
+pic(o.no);add("b",o.name||u.name||"");add("bdi",o.no);add("span",o.state==="approved"?((o.title&&(o.title[document.documentElement.lang]||o.title.en))||t[1]):t[2],"st");
 const d=o.state==="approved"&&u.docs.filter(d=>d.no===o.no).pop();if(!d)return;
 const b=add("button",t[3]);b.type="button";b.onclick=async()=>{b.disabled=true;const r=await api({action:"file",doc:d.id});b.disabled=false;if(!r.ok)return alert(t[6]);
 const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=o.no+"."+(d.type.includes("pdf")?"pdf":d.type.split("/")[1]);a.click()}}

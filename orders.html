@@ -2,40 +2,47 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Gabooye - قائمة الطلبات</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{font-family:Tajawal,system-ui,sans-serif;background:#f6f4ee;color:#0b1f35;max-width:600px;margin:auto;padding:0 14px calc(40px + env(safe-area-inset-bottom));line-height:1.6}
-header{margin:0 -14px 16px;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;display:flex;align-items:center;gap:14px;background:radial-gradient(120% 140% at 100% 0,#1d416b,#0b1f35 65%);color:#fff;border-radius:0 0 26px 26px;box-shadow:0 10px 24px #0b1f3533}
-header img{width:54px;height:54px;border-radius:50%}h1{font-size:21px;font-weight:800;line-height:1.3}header small{color:#d9b877;font-size:13px}
-input,select,button,a.b{font:inherit;font-size:16px;min-height:46px;padding:8px 14px;border-radius:14px;border:1px solid #e3ded2;background:#fff;color:#0b1f35}
-input,select{width:100%}input:focus,select:focus{outline:2px solid #a9824c;outline-offset:0}
-button,a.b{font-weight:700;text-align:center;text-decoration:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
-button:active,a.b:active{transform:scale(.98)}
-#q{box-shadow:0 4px 14px #0b1f350d}
-#chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-#chips button{flex:none;min-height:38px;padding:4px 14px;border-radius:30px;font-size:14px}
-#chips button.on{background:#0b1f35;color:#fff;border-color:#0b1f35}#chips b{margin-inline-start:6px;color:#a9824c}
-.card{--c:#9aa0aa;--t:#eef0f3;background:#fff;border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 6px 20px #0b1f3512;border-inline-start:5px solid var(--c)}
-.card[data-s=review]{--c:#b8862f;--t:#fbf1dc}.card[data-s=submitted]{--c:#2f6db8;--t:#e5eefa}.card[data-s=ready]{--c:#6f52b5;--t:#efeafa}.card[data-s=approved],.card[data-s=done]{--c:#2e8b62;--t:#e4f4ec}.card[data-s=rejected]{--c:#c0453a;--t:#fbe9e7}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:18px}
-.tag{background:var(--t);color:var(--c);border-radius:20px;padding:2px 12px;font-size:13px;font-weight:700;white-space:nowrap}
-.sub{white-space:pre-line;overflow-wrap:anywhere;font-size:13.5px;color:#6b7280;margin:2px 0 6px}
-.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1;min-width:0}
-select{background:#f8f7f3}
-button.save{background:#0b1f35;color:#fff;border-color:#0b1f35}
-a.b.wa{background:linear-gradient(135deg,#f0d796,#b98f45);border:0}
-#login{background:#fff;padding:18px;border-radius:20px;box-shadow:0 6px 20px #0b1f3512}#login button{background:#0b1f35;color:#fff}
-#msg{margin:14px 0;font-size:13.5px;text-align:center;color:#6b7280}
+body{font-family:Tajawal,system-ui,sans-serif;background:#f5f4ef;color:#101d33;padding-bottom:40px;line-height:1.5}
+header{background:linear-gradient(225deg,#25426b,#101d33 60%);color:#fff;display:flex;gap:14px;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px;box-shadow:0 10px 24px #0b1f3526}
+header img{width:58px;height:58px;border-radius:50%;background:#fff}
+h1{font-size:23px;font-weight:800}header span{color:#e3c78d;font-size:14px}
+main{max-width:620px;margin:0 auto;padding:14px}
+input,select,button,a.b,label.b{font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border-radius:14px;border:1px solid #e4dfd2;background:#fff;color:#101d33}
+input,select{width:100%}
+button,a.b,label.b{font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;cursor:pointer}
+.dark{background:#101d33;border-color:#101d33;color:#fff}.gold{background:#e3c78d;border-color:#e3c78d}.red{color:#a52d24}
+#login{display:grid;gap:10px}
+.row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1;min-width:0}
+#chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+#chips button{white-space:nowrap;border-radius:30px;min-height:42px}#chips button.on{background:#101d33;color:#fff}
+.card{background:#fff;border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 6px 20px #0b1f3512}
+.head{display:flex;gap:12px}.head>div{flex:1;min-width:0}
+.pic{width:76px;height:100px;border-radius:8px;border:2px solid #a9824c;background:#eee;object-fit:cover}
+.no{color:#a9824c;font-weight:700;direction:ltr;display:inline-block}
+.name{font-size:19px;font-weight:800;overflow-wrap:anywhere}
+.sub{font-size:14px;color:#6b7280}
+.tag{display:inline-block;border-radius:30px;padding:2px 12px;font-size:13px;font-weight:700;margin:4px 0 0;margin-inline-end:6px}
+.s-review{background:#fdf1d8;color:#8a5a00}.s-approved{background:#e1f4e8;color:#1b7040}.s-rejected{background:#fbe5e3;color:#a52d24}.tt{background:#101d33;color:#e3c78d}
+details{margin-top:10px;border-top:1px solid #eee8da;padding-top:8px}
+summary{cursor:pointer;font-weight:700;color:#a9824c;padding:4px 0}
+pre{white-space:pre-wrap;font:inherit;font-size:14px;margin-top:6px;overflow-wrap:anywhere}
+.box{background:#f5f4ef;border-radius:16px;padding:12px;margin-top:10px}.box>*+*{margin-top:8px}
+#msg{text-align:center;margin-top:14px;color:#6b7280;font-weight:700}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;background:#101d33;color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:700;z-index:5}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header><img src="apple-touch-icon.png" alt="Gabooye"><div><h1>قائمة الطلبات</h1><small>Gabooye Rights</small></div></header>
-<form id="login"><input id="key" type="password" placeholder="كلمة سر الإدارة" autocomplete="current-password"><div class="row"><button>دخول</button></div></form>
+<header><img src="apple-touch-icon.png" alt=""><div><h1>قائمة الطلبات</h1><span>Gabooye Rights</span></div></header>
+<main>
+<form id="login"><input id="key" type="password" placeholder="كلمة سر اللجنة" autocomplete="current-password"><button class="dark">دخول</button></form>
 <div id="app" hidden>
 <input id="q" type="search" placeholder="ابحث بالرقم أو الاسم">
 <div class="row"><button id="reload" type="button">تحديث</button><button id="out" type="button">خروج</button></div>
@@ -43,71 +50,98 @@ a.b.wa{background:linear-gradient(135deg,#f0d796,#b98f45);border:0}
 <div id="list"></div>
 </div>
 <p id="msg" role="status"></p>
+</main>
+<p id="toast" hidden></p>
 <script>
 const $=i=>document.getElementById(i);
 const ST={review:'قيد المراجعة',approved:'معتمد',rejected:'مرفوض'};
-let rows=[],key='',flt='';
-try{key=localStorage.getItem('gbkey')||''}catch(e){}
-const say=t=>$('msg').textContent=t;
+let rows=[],titles=[],key='',filter='',timer;
+const pics={};
+try{key=sessionStorage.getItem('gbadm')||''}catch(e){}
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
-function logout(){try{localStorage.removeItem('gbkey')}catch(e){}key='';rows=[];$('list').textContent='';$('app').hidden=true;$('login').hidden=false}
+const toast=t=>{const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,3500)};
+const btn=(text,cls,fn)=>{const b=el('button',cls,text);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){toast('ما تم، تأكد من الإنترنت')}b.disabled=false};return b};
+const api=(path,body)=>fetch(path,{method:body?'POST':'GET',headers:{'x-admin-key':key},body:body?JSON.stringify(body):undefined});
+const member=o=>o.mode==='k'||String(o.type||'').includes('بطاقة');
+function logout(){try{sessionStorage.removeItem('gbadm')}catch(e){}key='';rows=[];$('list').textContent='';$('app').hidden=true;$('login').hidden=false}
 async function load(){
-  say('جاري التحميل…');
+  $('msg').textContent='جاري التحميل…';
   try{
-    const r=await fetch('/api/list',{headers:{'x-admin-key':key}});
-    if(r.status===403){logout();return say('كلمة السر غلط')}
+    const r=await api('/api/list');
+    if(r.status===403){logout();$('msg').textContent='كلمة السر غلط';return}
     if(!r.ok)throw 0;
-    rows=(await r.json()).rows;
-    try{localStorage.setItem('gbkey',key)}catch(e){}
+    const j=await r.json();rows=j.rows;titles=j.titles||[];
+    try{sessionStorage.setItem('gbadm',key)}catch(e){}
     $('login').hidden=true;$('app').hidden=false;draw();
-  }catch(e){say('ما قدرنا نحمّل الطلبات، جرّب مرة ثانية')}
+  }catch(e){$('msg').textContent='ما قدرنا نحمّل الطلبات'}
+}
+function picker(o){
+  const box=el('div'),s=el('select'),other=el('div','box');
+  titles.forEach((t,i)=>{const op=el('option','',t.ar+' — '+t.so+' — '+t.en);op.value=i;s.append(op)});
+  const x=el('option','','✏️ مسمى آخر…');x.value='x';s.append(x);
+  const f=['ar','so','en'].map((l,i)=>{const n=el('input');n.placeholder=['بالعربي','Soomaali','English'][i];n.maxLength=40;other.append(n);return n});
+  if(o.title){const i=titles.findIndex(t=>t.so===o.title.so&&t.ar===o.title.ar);if(i>=0)s.value=i;else{s.value='x';f[0].value=o.title.ar;f[1].value=o.title.so;f[2].value=o.title.en}}
+  const show=()=>other.hidden=s.value!=='x';s.onchange=show;show();
+  box.append(s,other);
+  box.value=()=>{if(s.value!=='x')return titles[s.value];const[ar,so,en]=f.map(n=>n.value.trim()),a=ar||so||en;return a?{ar:ar||a,so:so||a,en:en||a}:null};
+  return box;
+}
+async function change(o,state,title){
+  const r=await api('/api/list',{no:o.no,state,title});
+  if(r.status===409)return toast('افتح النموذج واعتمده من هناك');
+  if(!r.ok)return toast('ما تم التحديث');
+  if(state)o.state=state;if(title)o.title=title;draw();toast('تم ✓ '+o.no);
+}
+const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+function card(o){
+  const c=el('div','card'),head=el('div','head'),info=el('div');
+  info.append(el('span','no',o.no),el('div','name',o.name||'بدون اسم'),el('div','sub',[o.type,o.at&&String(o.at).slice(0,10)].filter(Boolean).join(' · ')),el('span','tag s-'+o.state,ST[o.state]));
+  if(member(o)&&o.title)info.append(el('span','tag tt',o.title.ar));
+  head.append(info);
+  if(member(o)){
+    const img=el('img','pic');img.alt='';img.hidden=!pics[o.no];if(pics[o.no])img.src=pics[o.no];head.append(img);
+    if(pics[o.no]===undefined){pics[o.no]='';api('/api/photo',{no:o.no}).then(r=>r.ok?r.json():null).then(j=>{if(j&&/^data:image\/jpeg;base64,/.test(j.img)){pics[o.no]=j.img;img.src=j.img;img.hidden=false}}).catch(()=>{})}
+  }
+  c.append(head);
+  if(o.details){const d=el('details');d.append(el('summary','','تفاصيل الطلب'),el('pre','',o.details));c.append(d)}
+  let data=null;try{data=JSON.parse(decodeURIComponent(String(o.link).split('#d=')[1]))}catch(e){}
+  if(data){const a=el('a','b','فتح النموذج');a.target='_blank';a.rel='opener';a.href='/#d='+encodeURIComponent(JSON.stringify({...data,t:o.title||undefined}));const r=el('div','row');r.append(a);c.append(r)}
+  const actions=el('div','row');
+  if(member(o)){
+    const box=el('div','box'),p=picker(o),ok=o.state==='approved';
+    box.append(el('b','',ok?'المسمى':'اختر المسمى ثم اعتمد'),p,btn(ok?'حفظ المسمى':'✓ اعتماد العضوية','dark',async()=>{const t=p.value();if(!t)return toast('اكتب المسمى');await change(o,ok?undefined:'approved',t)}));
+    c.append(box);
+  }else if(o.state!=='approved')actions.append(btn('✓ اعتماد','dark',()=>change(o,'approved')));
+  if(o.state!=='rejected')actions.append(btn('رفض','red',async()=>{if(confirm('رفض '+o.no+'؟'))await change(o,'rejected')}));
+  if(o.state!=='review')actions.append(btn('إرجاع للمراجعة','',async()=>{if(confirm('إرجاع '+o.no+' للمراجعة؟'))await change(o,'review')}));
+  c.append(actions);
+  if(o.owner){
+    const d=el('details'),box=el('div','box'),file=el('input');file.type='file';file.accept='image/jpeg,image/png,application/pdf';
+    box.append(el('b','','رفع الوثيقة لحساب العضو'),file,btn('رفع','gold',async()=>{
+      const f=file.files[0];if(!f)return toast('اختر الملف');
+      if(f.size>4e6)return toast('الملف أكبر من 4MB');
+      const r=await api('/api/account',{action:'add',no:o.no,title:o.type||'وثيقة',file:await readFile(f)});
+      toast(r.ok?'انرفعت الوثيقة ✓':'ما انرفعت')}),
+    btn('كلمة سر جديدة للعضو','',async()=>{
+      if(!confirm('تغيير كلمة سر '+o.owner+'؟'))return;
+      const r=await api('/api/account',{action:'reset',id:o.owner});
+      if(!r.ok)return toast('ما تم');
+      const j=await r.json();alert('كلمة السر الجديدة لـ '+o.owner+':\n'+j.password)}));
+    d.append(el('summary','','حساب العضو'),el('div','sub',o.owner),box);c.append(d);
+  }
+  return c;
 }
 function draw(){
-  const q=$('q').value.trim().toLowerCase(),list=$('list');list.textContent='';
   const chips=$('chips');chips.textContent='';
-  for(const[k,v]of[['','الكل'],...Object.entries(ST)]){const b=el('button',flt===k?'on':'',v);b.type='button';b.append(el('b','',String(rows.filter(o=>!k||o.state===k).length)));b.onclick=()=>{flt=k;draw()};chips.append(b)}
-  const found=rows.filter(o=>(!flt||o.state===flt)&&[o.no,o.name,o.type,o.details].join(' ').toLowerCase().includes(q));
-  say(found.length?'عدد الطلبات: '+found.length:'ما فيه طلبات');
-  for(const o of found){
-    const c=el('div','card'),top=el('div','top');c.dataset.s=o.state||'';
-    top.append(el('span','',o.no+(o.name?' · '+o.name:'')),el('span','tag',ST[o.state]||'بدون حالة'));
-    c.append(top,el('div','sub',['الاسم: '+(o.name||'—'),'نوع الشهادة: '+(o.type||'—'),o.at&&'التاريخ: '+new Date(o.at).toLocaleDateString('en-GB'),o.details||'باقي التفاصيل في Netlify Forms'].filter(Boolean).join('\n')));
-    const sel=el('select'),save=el('button','save','تغيير الحالة');
-    for(const[k,v]of Object.entries(ST)){if(k==='approved'&&!(o.name&&o.type))continue;const p=el('option','',v);p.value=k;sel.append(p)}
-    sel.value=o.state;save.type='button';
-    save.onclick=async()=>{
-      if(sel.value===o.state||!confirm('تغيير حالة '+o.no+' إلى: '+ST[sel.value]+'؟'))return;
-      save.disabled=true;
-      try{const r=await fetch('/api/list',{method:'POST',headers:{'x-admin-key':key},body:JSON.stringify({no:o.no,state:sel.value})});
-        if(!r.ok)throw 0;o.state=sel.value;draw();say('تم تحديث '+o.no)}
-      catch(e){save.disabled=false;say('ما تم التحديث')}
-    };
-    for(const e of [sel,save]){const w=el('div','row');w.append(e);c.append(w)}
-    const links=el('div','row'),i=String(o.link||'').indexOf('#');
-    if(i>-1){const f=el('a','b wa',o.state==='approved'?'فتح النموذج':'فتح واعتماد');f.href='/'+o.link.slice(i);f.target='_blank';links.append(f);c.append(links)}
-    list.append(c);
-  }
+  for(const[k,v]of[['','الكل'],...Object.entries(ST)]){const b=el('button',k===filter?'on':'',v+' '+(k?rows.filter(o=>o.state===k).length:rows.length));b.type='button';b.onclick=()=>{filter=k;draw()};chips.append(b)}
+  const q=$('q').value.trim().toLowerCase(),list=$('list');list.textContent='';
+  const found=rows.filter(o=>(!filter||o.state===filter)&&[o.no,o.name,o.owner].join(' ').toLowerCase().includes(q));
+  $('msg').textContent=found.length?'':'ما فيه طلبات';
+  found.forEach(o=>list.append(card(o)));
 }
 $('login').onsubmit=e=>{e.preventDefault();key=$('key').value;$('key').value='';if(key)load()};
-$('q').oninput=draw;$('reload').onclick=load;$('out').onclick=()=>{logout();say('')};
+$('q').oninput=draw;$('reload').onclick=load;$('out').onclick=()=>{logout();$('msg').textContent=''};
 if(key)load();
-</script>
-<script>
-// إضافة وثيقة لحساب العميل
-new MutationObserver(()=>{document.querySelectorAll('#list .card:not([data-acc])').forEach(c=>{c.dataset.acc=1;
-const no=(c.textContent.match(/GB-[A-Z]{2}\d+/)||[''])[0],w=document.createElement('div');w.className='row';
-for(const [label,action] of [['ارفع الوثيقة لحساب العميل','add'],['كلمة سر جديدة','reset']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>acc(action,no);w.append(b)}
-c.append(w)})}).observe(document.getElementById('list'),{childList:true});
-async function acc(action,no){
-const body={action,no};
-const send=async()=>{const r=await fetch('/api/account',{method:'POST',headers:{'x-admin-key':key},body:JSON.stringify(body)});
-if(!r.ok)return alert(r.status===404?'ما لقينا حساب':'ما تم. الملف لازم أقل من 4 ميجا');const j=await r.json();
-alert(j.password?'كلمة السر الجديدة للحساب '+j.id+': '+j.password:'انضافت لحساب '+j.id)};
-if(action==='reset'){body.id=prompt('إيميل أو رقم العميل');return body.id&&send()}
-body.title=prompt('اسم الوثيقة','بطاقة العضوية');if(!body.title)return;
-const i=document.createElement('input');i.type='file';i.accept='image/jpeg,image/png,application/pdf';
-i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{body.file=r.result;send()};r.readAsDataURL(f)};
-const b=document.createElement('button');b.textContent='اختر ملف الوثيقة';b.style.cssText='position:fixed;inset:auto 14px 20px;z-index:9;background:#0b1f35;color:#fff';b.onclick=()=>{b.remove();i.click()};document.body.append(b)}
 </script>
 </body>
 </html>

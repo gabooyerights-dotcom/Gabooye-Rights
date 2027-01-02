@@ -53,6 +53,8 @@ h2{font-size:.85rem;color:#a9824c;margin:22px 6px 10px;letter-spacing:1px;text-t
 .badge.approved{background:#e0f4e7;color:#1c6b40}.badge.rejected{background:#fbe5e3;color:#a32d24}
 .sub{background:#fbfaf7;border-top:1px solid #eeeae1}.sub button.row{min-height:60px}
 #out{margin-top:18px;background:none;border:1.5px solid #dcb1ad;color:#a32d24;min-height:58px;border-radius:18px}
+.vbox{padding:16px;text-align:center}.vmsg{display:block;margin:6px 0;font-weight:700}.vmsg.good{color:#1c6b40}.vmsg.bad{color:#a32d24}.qr{width:180px;height:180px;margin:6px auto;display:block;background:#fff;border-radius:12px}
+#share{margin-top:10px;background:#fff;color:#111d35;border:1.5px solid #e3c78d;min-height:54px;border-radius:18px}
 </style></head><body>
 <header><a href="/" data-t="home"></a><span id="lgc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><select id="lg" aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="so">Soomaali</option></select></span>
 <img src="apple-touch-icon.png" alt="Gabooye"><h1 data-t="title"></h1><p data-t="sub"></p><div id="me" hidden></div></header>
@@ -64,6 +66,7 @@ h2{font-size:.85rem;color:#a9824c;margin:22px 6px 10px;letter-spacing:1px;text-t
 <button id="go" value="login"></button><button type="button" id="again" data-t="again" hidden></button>
 <button type="button" class="link" id="forgot" data-t="forgot"></button><button type="button" class="link" id="back" data-t="back" hidden></button><a class="guest" href="/" data-t="guest"></a></form>
 <main id="app" hidden><div id="list"></div><button id="out" data-t="out"></button></main><p id="msg" role="status"></p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);const q=new URLSearchParams(location.search).get('next'),next=['f','b','m','d','c','k'].includes(q)?q:'';
 const K='home title sub login signup name email pass newpass code sent again forgot back guest out show hide send verify create change min hello view none review approved rejected nofile need e409 ecode e401 e410 e502 e400 e429 err'.split(' ');
@@ -87,7 +90,7 @@ function out(){s=null;changing=false;guest();try{localStorage.removeItem('gbacc'
 const X={en:['Show my card','Get your membership card','My activity','My requests','My documents','Download files from the committee','Account settings','Full name · cannot be edited','Email','Change password','By email code','Language','Contact the committee','WhatsApp or email','Member','Registered account','No documents yet.','Your photo'],
 ar:['عرض بطاقتي','احصل على بطاقة العضوية','نشاطي','طلباتي','وثائقي','نزّل الملفات من اللجنة','إعدادات الحساب','الاسم الكامل · ما يتعدل','الإيميل','تغيير كلمة السر','برمز على الإيميل','اللغة','تواصل مع اللجنة','واتساب أو إيميل','عضو','حساب مسجل','ما فيه وثائق للحين.','صورتك'],
 so:['Tus kaadhkayga','Hel kaadhka xubinnimada','Hawlahayga','Codsiyadayda','Dukumentiyadayda','Soo deji faylasha guddiga','Dejinta akoonka','Magaca buuxa · lama beddeli karo','Iimaylka','Beddel furaha sirta','Koodh iimayl ah','Luqadda','La xidhiidh guddiga','WhatsApp ama iimayl','Xubin','Akoon diiwaangashan','Dukumenti weli ma jiro.','Sawirkaaga']};
-const I={doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM5 20c0-4 3-6 7-6s7 2 7 6',mail:'M3 6h18v12H3zM3 7l9 7 9-7',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',globe:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',chat:'M4 5h16v11H9l-5 4z'};
+const I={plus:'M12 5v14M5 12h14',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM5 20c0-4 3-6 7-6s7 2 7 6',mail:'M3 6h18v12H3zM3 7l9 7 9-7',lock:'M6 11h12v9H6zM9 11V8a3 3 0 016 0v3',globe:'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',chat:'M4 5h16v11H9l-5 4z'};
 const open_={};
 function row(icon,title,sub,end,act){const r=el(typeof act==='string'?'a':act?'button':'div','row');if(typeof act==='string')r.href=act;else if(act){r.type='button';r.onclick=act}
 if(icon)r.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+I[icon]+'"/></svg>';const d=el('div');d.append(el('b','',title),el('small','',sub));r.append(d);
@@ -105,6 +108,18 @@ const keep=src=>{try{localStorage.setItem('gbpic:'+no,src)}catch(e){}show(src)};
 if(v)show(v);else{box.innerHTML='<svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#a9824c" stroke-width="1.4"><path d="'+I.user+'"/></svg>';
 if(no){const p=el('input');p.type='file';p.accept='image/*';p.onchange=()=>{if(p.files[0])square(p.files[0]).then(d=>{keep(d);photo({no,img:d})})};box.append(p)}}
 if(no)photo({no}).then(j=>{if(j&&j.img)keep(j.img)});return box}
+const N={en:['New request','Choose a service','Membership card','Family registry','Birth attestation','Marriage attestation','Death attestation','Good conduct certificate','Verify my card','Check that it is valid','✓ Valid and approved','Expired','Not approved by the committee','Could not check now. Try again.','Anyone can scan this code to check your card','Valid until '],
+ar:['طلب جديد','اختر الخدمة','بطاقة عضوية','سجل العائلة','إفادة ميلاد','إفادة زواج','إفادة وفاة','شهادة حسن سيرة وسلوك','تحقق من بطاقتي','تأكد إنها صالحة','✓ صالحة ومعتمدة','منتهية','غير معتمدة من اللجنة','تعذر التحقق الآن، حاول مرة ثانية','أي أحد يمسح الرمز يقدر يتأكد من بطاقتك','صالحة لغاية '],
+so:['Codsi cusub','Dooro adeegga','Kaadhka xubinnimada','Diiwaanka qoyska','Caddaynta dhalashada','Caddaynta guurka','Caddaynta geerida','Shahaadada hab-dhaqanka','Xaqiiji kaadhkayga','Hubi inuu ansax yahay','✓ Waa ansax oo la ansixiyay','Wuu dhacay','Guddigu ma ansixin','Hadda lama xaqiijin karo. Mar kale isku day.','Qof kasta wuu iskaan garayn karaa si uu u hubiyo','Ansax ilaa ']};
+async function verify(box,card,name){const n=N[lang];box.textContent='';box.append(el('p','vmsg','…'));const msg=box.firstChild;
+try{const r=await fetch('/api/verify?no='+encodeURIComponent(card.no)+'&name='+encodeURIComponent(name));if(!r.ok)throw 0;const {rec}=await r.json();
+if(!rec||String(rec.name).trim().toLowerCase()!==name.trim().toLowerCase()){msg.textContent=n[12];msg.classList.add('bad');return}
+const end=new Date(rec.date).getTime()+366*864e5;if(Date.now()>end){msg.textContent=n[11];msg.classList.add('bad');return}
+msg.textContent=n[10];msg.classList.add('good');box.append(el('p','vmsg',n[15]+new Date(end).toLocaleDateString('en-GB')));
+if(!window.qrcode)return;qrcode.stringToBytes=v=>Array.from(new TextEncoder().encode(v));
+const d=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify([rec.type,rec.name,card.no,lang])))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const q=qrcode(0,'M');q.addData(location.origin+'/#v='+d);q.make();const i=el('img','qr');i.src=q.createDataURL(6,16);i.alt='QR';box.append(i,el('small','vmsg',n[14]))}
+catch(e){msg.textContent=n[13];msg.classList.add('bad')}}
 async function load(){if(!s||changing)return;const r=await api({action:'me',...s});if(!r.ok)return out();const u=await r.json();if(changing)return;
 const x=X[lang],email=u.email||s.id||'',name=u.name||email;
 const mine=u.orders.filter(o=>o.mode==='k'&&o.state!=='rejected'),card=mine.filter(o=>o.state==='approved').pop()||mine.pop(),ok=card&&card.state==='approved';
@@ -112,10 +127,13 @@ $('login').hidden=true;$('app').hidden=false;document.body.classList.add('in');$
 const me=$('me');me.hidden=false;me.textContent='';const role=!card?x[15]:ok?((card.title&&(card.title[lang]||card.title.en))||x[14]):t('review');
 me.append(avatar(card&&card.no,x[17]),el('b','',(card&&card.name)||name),el('span','',card?role+' · '+card.no:role));
 const list=$('list');list.textContent='';
-if(ok||!card){const b=el('button','',x[ok?0:1]);b.id='card';b.type='button';b.onclick=()=>location.href=ok?'/?card=1':'/?open=k';list.append(b)}
+if(ok||!card){const b=el('button','',x[ok?0:1]);b.id='card';b.type='button';b.onclick=()=>location.href=ok?'/?card=1':'/?open=k';list.append(b);if(ok){const sh=el('button','',{en:'Share my card',ar:'مشاركة بطاقتي',so:'La wadaag kaadhkayga'}[lang]);sh.id='share';sh.type='button';sh.onclick=b.onclick;list.append(sh)}}
+const n=N[lang],fresh=el('div','grp');fold(fresh,'new','plus',n[0],n[1],'›',['k','f','b','m','d','c'].map((m,i)=>row('',n[i+2],'','›','/?open='+m)));list.append(fresh);
 const act=el('div','grp'),orders=u.orders.slice().reverse(),docs=u.docs.slice().reverse(),last=card||orders[0];
 fold(act,'req','doc',x[3],last?last.no:t('none'),last?badge(last.state):'›',orders.length?orders.map(o=>row('',o.no,o.at?new Date(o.at).toLocaleDateString('en-GB'):'',badge(o.state))):[row('',t('none'),'')]);
 fold(act,'doc','doc',x[4],x[5],'›',docs.length?docs.map(d=>{const b=row('',d.title,[d.no,new Date(d.at).toLocaleDateString('en-GB')].filter(Boolean).join(' · '),'↓',()=>getFile(d,b));return b}):[row('',x[16],'')]);
+if(ok){const box=el('div','sub vbox');box.hidden=!open_.ver;const who=card.name||name;
+const head=row('shield',n[8],n[9],'›',()=>{box.hidden=!box.hidden;open_.ver=!box.hidden;if(!box.hidden)verify(box,card,who)});act.append(head,box);if(open_.ver)verify(box,card,who)}
 const set=el('div','grp');set.append(row('user',name,x[7],'🔒'),row('mail',email,x[8],'🔒'),row('lock',x[9],x[10],'›',changePw),row('globe',x[11],$('lg').selectedOptions[0].textContent,'›',()=>$('lgc').click()));
 const help=el('div','grp');fold(help,'help','chat',x[12],x[13],'›',[row('','WhatsApp','+1 231 298 2326','›','https://wa.me/12312982326'),row('',x[8],'Gabooye.Rights@gmail.com','›','mailto:Gabooye.Rights@gmail.com')]);
 list.append(el('h2','',x[2]),act,el('h2','',x[6]),set,help)}

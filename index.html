@@ -596,6 +596,7 @@ if(card){out=document.createElement("canvas");out.width=1588;out.height=2246;con
 const path=()=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+cw,y,x+cw,y+ch,r);g.arcTo(x+cw,y+ch,x,y+ch,r);g.arcTo(x,y+ch,x,y,r);g.arcTo(x,y,x+cw,y,r);g.closePath()};
 g.fillStyle="#fff";g.fillRect(0,0,1588,2246);g.save();g.shadowColor="rgba(0,0,0,.4)";g.shadowBlur=70;g.shadowOffsetY=14;path();g.fill();g.restore();
 g.save();path();g.clip();g.drawImage(img,x,y,cw,ch);g.restore()}
+if(this.dataset&&this.dataset.share){this.shot=img;return}
 const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"});
 pdf.addImage(out.toDataURL("image/jpeg",.95),"JPEG",0,0,210,297);
 pdf.save((document.title||"certificate").replace(/[\\/:*?"<>|]/g,"")+".pdf")}
@@ -970,4 +971,17 @@ const oldLabels=extraLabels;extraLabels=function(){oldLabels();dobLabel()};dobLa
 if(mode==="k"&&!$("out").hidden){card();setTimeout(()=>barcode($("no").textContent),60)}
 })();
 </script>
+<script>(()=>{const base=window.gbCard;if(!base)return;
+window.gbCard=(o,photo,L)=>{const ok=base(o,photo,L),bar=document.getElementById("mcbar");if(!ok||!bar)return ok;
+const l=["ar","so"].includes(L)?L:"en",W={ar:["📤 مشاركة بطاقتي","جاري تجهيز الصورة…","بطاقة عضوية Gabooye","تم نسخ النص","ما قدرنا نشارك البطاقة"],so:["📤 La wadaag kaadhkayga","Sawirka waa la diyaarinayaa…","Kaadhka Xubinnimada Gabooye","Qoraalka waa la koobiyeeyay","Kaadhka lama wadaagi karo"],en:["📤 Share my card","Preparing image…","Gabooye Membership Card","Text copied","Could not share the card"]}[l];
+const b=document.createElement("button");b.type="button";b.textContent=W[1];b.disabled=true;bar.prepend(b);let file=null;
+const text=()=>[o.name||document.getElementById("n").value,W[2]].filter(Boolean).join("\n");
+const ready=()=>{b.disabled=false;b.textContent=W[0]};
+setTimeout(async()=>{try{const job={dataset:{share:1},textContent:""};if(window.html2canvas&&window.jspdf){await document.getElementById("mkpdf").onclick.call(job);
+if(job.shot){const blob=await new Promise(r=>job.shot.toBlob(r,"image/jpeg",.95));if(blob)file=new File([blob],"gabooye-card.jpg",{type:"image/jpeg"})}}}catch(e){console.error(e)}ready()},1500);
+b.onclick=async()=>{try{if(file&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text:text()});
+else if(file){const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();await navigator.clipboard.writeText(text());alert(W[3])}
+else if(navigator.share)await navigator.share({text:text()});else{await navigator.clipboard.writeText(text());alert(W[3])}}
+catch(e){if(e.name!=="AbortError")alert(W[4])}};
+return ok}})()</script>
 </body></html>

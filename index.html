@@ -844,7 +844,7 @@ const mine=u.orders.filter(o=>o.mode==="k"&&o.state!=="rejected"),o=mine.filter(
 if(!o){add("b",u.name||s.id);add("span",{en:"Registered account",ar:"حساب مسجل",so:"Akoon diiwaangashan"}[document.documentElement.lang]||"Registered account","st");const b=add("button",t[5]);b.textContent=t[4];b.type="button";b.onclick=()=>setMode("k");return}
 head.textContent="Gabooye Rights";pic(o.no);add("b",o.name||u.name||"");add("bdi",o.no);add("span",o.state==="approved"?((o.title&&(o.title[document.documentElement.lang]||o.title.en))||t[1]):t[2],o.state==="approved"?"st ok":"st");
 if(o.state!=="approved")return;
-const b=add("button",t[3]);b.type="button";b.onclick=()=>{if(!window.gbCard(o,pics[o.no],document.documentElement.lang))alert(t[6])}}
+const b=add("button",t[3]);b.type="button";b.onclick=()=>{if(!window.gbCard(o,pics[o.no],document.documentElement.lang))alert(t[6])};if(location.search==="?card=1"){history.replaceState(null,"","/");b.click()}}
 api({action:"me"}).then(r=>r.ok?r.json():null).then(j=>{u=j;draw()}).catch(()=>{});
 document.getElementById("lg").addEventListener("change",()=>setTimeout(draw,60))})()</script>
 <script>

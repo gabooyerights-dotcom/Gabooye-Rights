@@ -596,7 +596,7 @@ if(card){out=document.createElement("canvas");out.width=1588;out.height=2246;con
 const path=()=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+cw,y,x+cw,y+ch,r);g.arcTo(x+cw,y+ch,x,y+ch,r);g.arcTo(x,y+ch,x,y,r);g.arcTo(x,y,x+cw,y,r);g.closePath()};
 g.fillStyle="#fff";g.fillRect(0,0,1588,2246);g.save();g.shadowColor="rgba(0,0,0,.4)";g.shadowBlur=70;g.shadowOffsetY=14;path();g.fill();g.restore();
 g.save();path();g.clip();g.drawImage(img,x,y,cw,ch);g.restore()}
-if(this.dataset&&this.dataset.share){this.shot=img;return}
+if(this.dataset&&this.dataset.share){this.shot=out;return}
 const pdf=new jspdf.jsPDF({unit:"mm",format:"a4"});
 pdf.addImage(out.toDataURL("image/jpeg",.95),"JPEG",0,0,210,297);
 pdf.save((document.title||"certificate").replace(/[\\/:*?"<>|]/g,"")+".pdf")}
@@ -777,7 +777,7 @@ let v;try{v=localStorage.getItem("gblang")}catch(e){}if(v==="ar"||v==="so"){g.va
 const w=document.createElement("div");w.id="lsheet";w.hidden=true;w.dir="ltr";const p=document.createElement("div");p.setAttribute("role","menu");p.append(document.createElement("i"));w.append(p);document.body.append(w);
 const shut=()=>{w.hidden=true;c.focus()};
 const bs=[["en","English"],["ar","العربية"],["so","Soomaali"]].map(([v,n])=>{const b=document.createElement("button");b.type="button";b.setAttribute("role","menuitemradio");b.textContent=n;b.onclick=()=>{g.value=v;g.dispatchEvent(new Event("change",{bubbles:true}));shut()};p.append(b);return[v,b]});
-const open=()=>{bs.forEach(([v,b])=>b.setAttribute("aria-checked",g.value===v));w.hidden=false;(bs.find(([v])=>v===g.value)||bs[0])[1].focus()};
+const open=()=>{bs.forEach(([v,b])=>b.setAttribute("aria-checked",(g.value||document.documentElement.lang)===v));w.hidden=false;(bs.find(([v])=>v===g.value)||bs[0])[1].focus()};
 g.tabIndex=-1;c.tabIndex=0;c.setAttribute("role","button");c.setAttribute("aria-label","Language");
 c.onclick=open;c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
 w.onclick=e=>{if(e.target===w)shut()};addEventListener("keydown",e=>{if(e.key==="Escape"&&!w.hidden)shut()})})()</script>
@@ -984,4 +984,38 @@ else if(file){const a=document.createElement("a");a.href=URL.createObjectURL(fil
 else if(navigator.share)await navigator.share({text:text()});else{await navigator.clipboard.writeText(text());alert(W[3])}}
 catch(e){if(e.name!=="AbortError")alert(W[4])}};
 return ok}})()</script>
+<style>#mcard button:active,#mcard:has(.mpic)>button:active,#mcbar button:active{background:#a9824c!important;color:#fff!important}
+#mcard button{-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+@media (hover:hover){#mcard button:hover{background:#e3c78d!important;color:#0b1f35!important}}
+#ubd{position:fixed;inset:0;z-index:41;visibility:hidden;transition:visibility .35s}#ubd.on{visibility:visible}
+#ubd .bd{position:absolute;inset:0;background:#0b1f3599;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .35s}#ubd.on .bd{opacity:1}
+#ubd aside{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(21rem,86%);display:flex;flex-direction:column;padding:calc(1.2rem + env(safe-area-inset-top,0px)) 0 calc(1rem + env(safe-area-inset-bottom,0px));background:linear-gradient(170deg,#173657,#0b1f35 65%);color:#fff;border-start-start-radius:28px;border-end-start-radius:28px;box-shadow:0 0 40px #0008;transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#ubd[dir=rtl] aside{transform:translateX(-102%)}#ubd.on aside{transform:none}
+#ubd .dh{display:flex;justify-content:space-between;align-items:center;margin:0 1rem;padding-bottom:.8rem;border-bottom:1px solid #a9824c88;font-size:1.15rem}
+#ubd .x{width:2.3rem;height:2.3rem;margin:0;padding:0;border-radius:50%;background:#ffffff14;border:1px solid #fff3;color:#fff;cursor:pointer}
+#ubd iframe{flex:1;min-height:0;width:100%;border:0}
+#ubd .df{display:flex;justify-content:center;gap:1rem;padding-top:.8rem}
+#ubd .df a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid #fff3;color:#fff;font-size:1.3rem;text-decoration:none}#ubd .df a:active{background:#a9824c}
+#ubd .df img{max-width:40px}
+@media (prefers-reduced-motion:reduce){#ubd *{transition:none!important}}@media print{#ubd{display:none!important}}</style>
+<script>(()=>{const ub=document.getElementById("ub");if(!ub)return;let w,start;
+const get=()=>{try{return localStorage.getItem("gblang")}catch(e){return null}};
+function shut(){w.classList.remove("on");document.body.style.overflow="";if(get()!==start)location.reload()}
+ub.addEventListener("click",e=>{e.preventDefault();const L=document.documentElement.lang;start=get();
+if(!w){w=document.createElement("div");w.id="ubd";w.innerHTML='<div class="bd"></div><aside role="dialog" aria-modal="true"><div class="dh"><b></b><button type="button" class="x" aria-label="Close">✕</button></div><iframe></iframe><div class="df"></div></aside>';
+document.body.append(w);w.querySelector(".bd").onclick=w.querySelector(".x").onclick=shut;
+const icons=document.querySelector("#drw .df");if(icons)w.querySelector(".df").innerHTML=icons.innerHTML;
+addEventListener("keydown",k=>{if(k.key==="Escape"&&w.classList.contains("on"))shut()})}
+w.dir=L==="ar"?"rtl":"ltr";const title={ar:"حسابي",so:"Akoonkayga"}[L]||"My account";w.querySelector(".dh b").textContent=title;
+const f=w.querySelector("iframe");f.title=title;
+f.onload=()=>{let ok=false;try{ok=!!f.contentDocument.getElementById("app")}catch(x){}if(!ok)location.href="account.html"};
+f.src="account.html?drawer=1";
+requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("on")));document.body.style.overflow="hidden"})})()</script>
+<style>#lsheet>div{background:linear-gradient(170deg,#173657,#0b1f35 70%);border-top:2px solid #c9a14f;border-radius:28px 28px 0 0}
+#lsheet i{background:#ffffff40}
+#lsheet button,html #lsheet button{justify-content:space-between;background:#ffffff0f;border:1px solid #ffffff1a;color:#fff;min-height:52px;-webkit-tap-highlight-color:transparent}
+#lsheet button::after{content:"›";color:#d9b877;font-size:1.4rem}
+#lsheet button[aria-checked=true],html #lsheet button[aria-checked=true]{background:linear-gradient(135deg,#e6c77f,#b98f45);border-color:#e6c77f;color:#0b1f35}
+#lsheet button[aria-checked=true]::after{content:"✓";color:#0b1f35;font-size:1.2rem}
+#lsheet button:active,html #lsheet button:active{background:#a9824c;color:#fff}</style>
 </body></html>

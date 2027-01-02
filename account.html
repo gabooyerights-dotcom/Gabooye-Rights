@@ -149,7 +149,7 @@ const me=$('me');me.hidden=false;me.textContent='';const role=!card?x[15]:ok?((c
 me.append(avatar(card&&card.no,x[17]),el('b','',(card&&card.name)||name),el('span','',card?role+' · '+card.no:role));
 const list=$('list');list.textContent='';
 if(ok||!card){const b=el('button','',x[ok?0:1]);b.id='card';b.type='button';b.onclick=()=>(drawer?top:window).location.href=ok?'/?card=1':'/?open=k';list.append(b);if(ok){const sh=el('button','',{en:'Share my card',ar:'مشاركة بطاقتي',so:'La wadaag kaadhkayga'}[lang]);sh.id='share';sh.type='button';sh.onclick=b.onclick;list.append(sh)}}
-const n=N[lang],fresh=el('div','grp');fold(fresh,'new','plus',n[0],n[1],'›',['k','f','b','m','d','c'].map((m,i)=>row('',n[i+2],'','›','/?open='+m)));list.append(fresh);
+const n=N[lang];
 const act=el('div','grp'),orders=u.orders.slice().reverse(),docs=u.docs.slice().reverse(),last=card||orders[0];
 fold(act,'req','doc',x[3],last?last.no:t('none'),last?badge(last.state):'›',orders.length?orders.map(o=>row('',o.no,o.at?new Date(o.at).toLocaleDateString('en-GB'):'',badge(o.state))):[row('',t('none'),'')]);
 fold(act,'doc','doc',x[4],x[5],'›',docs.length?docs.map(d=>{const b=row('',d.title,[d.no,new Date(d.at).toLocaleDateString('en-GB')].filter(Boolean).join(' · '),'↓',()=>getFile(d,b));return b}):[row('',x[16],'')]);
@@ -191,4 +191,11 @@ w.onclick=e=>{if(e.target===w)shut()};addEventListener("keydown",e=>{if(e.key===
 #lsheet button[aria-checked=true],html #lsheet button[aria-checked=true]{background:linear-gradient(135deg,#e6c77f,#b98f45);border-color:#e6c77f;color:#0b1f35}
 #lsheet button[aria-checked=true]::after{content:"✓";color:#0b1f35;font-size:1.2rem}
 #lsheet button:active,html #lsheet button:active{background:#a9824c;color:#fff}</style>
+<style>html body .gsel,html body #ubd .gsel,html body button.gsel,html body a.gsel{background:linear-gradient(135deg,#e6c77f,#b98f45)!important;color:#0b1f35!important;border-color:#e6c77f!important}
+html body .gsel :is(b,small,em){color:#0b1f35!important}html body .row.gsel>svg{stroke:#0b1f35;background:#ffffff55}</style>
+<script>(()=>{const Q=".row:is(a,button),#card,#share,#out,#mcard button,#mcbar button";let last,prev;
+document.addEventListener("touchstart",()=>{},{passive:true});
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(Q);if(!b)return;prev=last;prev?.classList.remove("gsel");b.classList.add("gsel");last=b},true);
+document.addEventListener("pointercancel",()=>{last?.classList.remove("gsel");prev?.classList.add("gsel");last=prev},true)})()</script>
+<style>html body #card:not(.gsel){background:#fff;color:#111d35;border:1.5px solid #e3c78d}html.dw body #card:not(.gsel){background:#ffffff0f;color:#fff;border-color:#c9a14f}</style>
 </body></html>

@@ -1017,4 +1017,10 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("on")));docu
 #lsheet button[aria-checked=true],html #lsheet button[aria-checked=true]{background:linear-gradient(135deg,#e6c77f,#b98f45);border-color:#e6c77f;color:#0b1f35}
 #lsheet button[aria-checked=true]::after{content:"✓";color:#0b1f35;font-size:1.2rem}
 #lsheet button:active,html #lsheet button:active{background:#a9824c;color:#fff}</style>
+<style>html body .gsel,html body #ubd .gsel,html body button.gsel,html body a.gsel{background:linear-gradient(135deg,#e6c77f,#b98f45)!important;color:#0b1f35!important;border-color:#e6c77f!important}
+html body .gsel :is(b,small,em){color:#0b1f35!important}html body .row.gsel>svg{stroke:#0b1f35;background:#ffffff55}</style>
+<script>(()=>{const Q=".row:is(a,button),#card,#share,#out,#mcard button,#mcbar button";let last,prev;
+document.addEventListener("touchstart",()=>{},{passive:true});
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(Q);if(!b)return;prev=last;prev?.classList.remove("gsel");b.classList.add("gsel");last=b},true);
+document.addEventListener("pointercancel",()=>{last?.classList.remove("gsel");prev?.classList.add("gsel");last=prev},true)})()</script>
 </body></html>

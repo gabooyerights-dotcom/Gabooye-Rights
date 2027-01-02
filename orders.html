@@ -36,6 +36,7 @@ pre{white-space:pre-wrap;font:inherit;font-size:14px;margin-top:6px;overflow-wra
 .box{background:#f5f4ef;border-radius:16px;padding:12px;margin-top:10px}.box>*+*{margin-top:8px}
 #msg{text-align:center;margin-top:14px;color:#6b7280;font-weight:700}
 #toast{position:fixed;left:16px;right:16px;bottom:20px;background:#101d33;color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:700;z-index:5}
+.tl{align-items:flex-start}.tl>div{flex:3}.tl>div>.box{margin-top:8px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -108,9 +109,9 @@ function card(o){
   if(data){const a=el('a','b','فتح النموذج');a.target='_blank';a.rel='opener';a.href='/#d='+encodeURIComponent(JSON.stringify({...data,t:o.title||undefined}));const r=el('div','row');r.append(a);c.append(r)}
   const actions=el('div','row');
   if(member(o)){
-    const box=el('div','box'),p=picker(o),ok=o.state==='approved';
-    box.append(el('b','',ok?'المسمى':'اختر المسمى ثم اعتمد'),p,btn(ok?'حفظ المسمى':'✓ اعتماد العضوية','dark',async()=>{const t=p.value();if(!t)return toast('اكتب المسمى');await change(o,ok?undefined:'approved',t)}));
-    c.append(box);
+    const p=picker(o),ok=o.state==='approved',line=el('div','row tl');
+    line.append(p,btn(ok?'حفظ':'✓ اعتماد','dark',async()=>{const t=p.value();if(!t)return toast('اكتب المسمى');await change(o,ok?undefined:'approved',t)}));
+    if(ok){const d=el('details');d.append(el('summary','','تغيير المسمى'),line);c.append(d)}else c.append(line);
   }else if(o.state!=='approved')actions.append(btn('✓ اعتماد','dark',()=>change(o,'approved')));
   if(o.state!=='rejected')actions.append(btn('رفض','red',async()=>{if(confirm('رفض '+o.no+'؟'))await change(o,'rejected')}));
   if(o.state!=='review')actions.append(btn('إرجاع للمراجعة','',async()=>{if(confirm('إرجاع '+o.no+' للمراجعة؟'))await change(o,'review')}));

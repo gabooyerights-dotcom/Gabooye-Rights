@@ -15,7 +15,7 @@ async function member(id, token) {
 export default async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const { no, id, token, img, replace } = (await req.json().catch(() => null)) || {};
-  if (!/^GB-(MD|MB|HW|YB|TM)\d{3,6}$/.test(no || "")) return new Response("Bad data", { status: 400 });
+  if (!/^GB-(MD|MB|HW|YB|TM)(\d{3,6}|-(MB|FReg|BC|MC|DC|GC)\d{2,6})$/.test(no || "")) return new Response("Bad data", { status: 400 });
   const store = open("photos");
   const out = async (key) => Response.json({ img: (key && (await store.get(key))) || "" }, { headers: { "Cache-Control": "no-store" } });
   const admin = process.env.ADMIN_KEY;

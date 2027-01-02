@@ -19,8 +19,8 @@ async function link(no, raw) {
 export default {
   async formSubmitted(event) {
     const d = event.data || {};
-    const no = String(d.number || "").trim().toUpperCase();
-    if (!/^GB-(MD|MB|HW|YB|TM)\d{3,6}$/.test(no)) return;
+    const no = String(d.number || "").trim();
+    if (!/^GB-(MD|MB|HW|YB|TM)(\d{3,6}|-(MB|FReg|BC|MC|DC|GC)\d{2,6})$/.test(no)) return;
     try { await link(no, d.session); } catch {}
     const cut = (v, n) => String(v || "").slice(0, n);
     let name = "";

@@ -12,7 +12,7 @@ export default async (req) => {
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
   const { key, no, name, type } = await req.json().catch(() => ({}));
   if (!process.env.ADMIN_KEY || key !== process.env.ADMIN_KEY) return new Response("Wrong key", { status: 401 });
-  if (!/^GB-[A-Z]{2}\d{3,}$/.test(no || "") || !name) return new Response("Bad data", { status: 400 });
+  if (!/^GB-[A-Z]{2}(\d{3,}|-[A-Za-z]{2,4}\d{2,})$/.test(no || "") || !name) return new Response("Bad data", { status: 400 });
   await store.setJSON(no, { name, type, date: new Date().toISOString().slice(0, 10) });
   return Response.json({ ok: true });
 };

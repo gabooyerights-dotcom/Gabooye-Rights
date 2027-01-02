@@ -47,7 +47,7 @@ export default async (req) => {
   if (req.method === "POST") {
     const { no, state, title } = (await req.json().catch(() => null)) || {};
     const t = clean(title);
-    if (!/^GB-[A-Z]{2}\d{3,6}$/.test(no || "")) return new Response("Bad data", { status: 400 });
+    if (!/^GB-[A-Z]{2}(\d{3,6}|-(MB|FReg|BC|MC|DC|GC)\d{2,6})$/.test(no || "")) return new Response("Bad data", { status: 400 });
     // تغيير المسمى فقط
     if (!state && t) {
       await open("titles").setJSON(no, t);
@@ -76,8 +76,11 @@ export default async (req) => {
   const rows = await Promise.all(all.map(async (no) => {
     const [d, a] = await Promise.all([details.get(no, { type: "json" }), done.has(no) ? approved.get(no, { type: "json" }) : null]);
     const [title, owner] = await Promise.all([open("titles").get(no, { type: "json" }), open("owners").get(no)]);
+    // هل انرفعت وثيقة هذا الطلب لحساب العضو؟
+    const user = owner && (await open("users").get(owner, { type: "json" }));
+    const uploaded = !!user?.docs?.some((x) => x.no === no);
     return {
-      no, title, owner, mode: d?.mode, state: done.has(no) ? "approved" : no_.has(no) ? "rejected" : "review",
+      no, title, owner, uploaded, mode: d?.mode, state: done.has(no) ? "approved" : no_.has(no) ? "rejected" : "review",
       name: a?.name || d?.name, type: a?.type || TYPES[d?.mode] || d?.type,
       details: d?.details, link: d?.link, at: d?.at || a?.date || d?.date
     };

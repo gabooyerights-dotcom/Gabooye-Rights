@@ -1,0 +1,29 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gabooye - حسابي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{font-family:Tajawal,sans-serif;background:#f6f4ee;color:#0b1f35;max-width:520px;margin:auto;padding:0 14px 40px}
+header{margin:0 -14px 18px;padding:22px 18px;background:radial-gradient(120% 140% at 100% 0,#1d416b,#0b1f35 65%);color:#fff;border-radius:0 0 26px 26px;display:flex;gap:14px;align-items:center}header img{width:54px;height:54px;border-radius:50%;background:#fff}header a{margin-inline-start:auto;color:#d9b877}
+.box{background:#fff;border-radius:20px;padding:18px;margin-top:12px;box-shadow:0 6px 20px #0b1f3512}
+input,button{font:inherit;width:100%;min-height:48px;border-radius:14px;border:1px solid #e3ded2;padding:8px 14px;margin-top:10px;background:#fff}
+button{background:#0b1f35;color:#fff;font-weight:700;cursor:pointer}small{color:#6b7280;display:block}#msg{text-align:center;margin-top:14px;color:#c0453a}[hidden]{display:none!important}</style></head><body>
+<header><img src="apple-touch-icon.png" alt=""><div><h1>حسابي</h1></div><a href="/">الرئيسية</a></header>
+<form id="login" class="box"><input id="name" placeholder="الاسم (للحساب الجديد)" autocomplete="name"><input id="uid" type="text" inputmode="email" placeholder="الإيميل" autocomplete="username" required><input id="pw" type="password" placeholder="كلمة السر (8 خانات على الأقل)" autocomplete="current-password" required><button value="login">دخول</button><button value="register">حساب جديد</button><div id="cbox" hidden><small>أرسلنا رمز من 6 أرقام لإيميلك (شيك على Spam).</small><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="رمز التحقق"><button value="verify">تأكيد الرمز</button></div><small>نسيت كلمة السر؟ تواصل مع إدارة Gabooye.</small></form>
+<main id="app" hidden><div class="box"><b id="hi"></b></div><div id="list"></div><button id="out">خروج</button></main><p id="msg"></p>
+<script>
+const $=id=>document.getElementById(id);let s=null;try{s=JSON.parse(localStorage.getItem('gbacc'))}catch(e){}
+const api=body=>fetch('/api/account',{method:'POST',body:JSON.stringify(body)});
+const el=(t,c,x)=>{const e=document.createElement(t);e.className=c||'';if(x)e.textContent=x;return e};
+function out(){s=null;try{localStorage.removeItem('gbacc')}catch(e){}$('app').hidden=true;$('login').hidden=false}
+async function load(){if(!s)return;const r=await api({action:'me',...s});if(!r.ok)return out();const u=await r.json();
+$('login').hidden=true;$('app').hidden=false;$('hi').textContent='أهلاً '+(u.name||'');const list=$('list');list.textContent='';
+for(const d of u.docs.slice().reverse()){const c=el('div','box'),b=el('button','','عرض وتنزيل');c.append(el('b','',d.title),el('small','',[d.no,new Date(d.at).toLocaleDateString('en-GB')].filter(Boolean).join(' · ')),b);
+b.onclick=async()=>{b.disabled=true;const f=await api({action:'file',doc:d.id,...s});b.disabled=false;if(!f.ok)return $('msg').textContent='ما قدرنا نفتح الملف';
+const a=el('a');a.href=URL.createObjectURL(await f.blob());a.download=(d.no||'gabooye')+'.'+(d.type.includes('pdf')?'pdf':d.type.split('/')[1]);a.click()};list.append(c)}
+const ST={review:'قيد المراجعة',approved:'معتمد',rejected:'مرفوض'};for(const o of u.orders.slice().reverse()){const c=el('div','box');c.append(el('b','',o.no),el('small','',ST[o.state]));list.append(c)}
+if(!u.docs.length&&!u.orders.length)list.append(el('div','box','ما فيه طلبات للحين.'))}
+$('login').onsubmit=async e=>{e.preventDefault();$('msg').textContent='';const action=e.submitter?.value||'login';
+const r=await api({action,id:$('uid').value,password:$('pw').value,name:$('name').value,code:$('code').value});
+if(!r.ok)return $('msg').textContent={409:'الحساب موجود، اضغط دخول',401:action==='verify'?'الرمز غلط':'البيانات غلط',410:'انتهى الرمز، اضغط حساب جديد مرة ثانية',502:'ما قدرنا نرسل الإيميل، حاول بعد شوي',400:'تأكد من الإيميل أو الرقم، وكلمة السر 8 خانات على الأقل',429:'محاولات كثيرة، انتظر دقيقة'}[r.status]||'صار خطأ';
+const j=await r.json();if(j.sent){$('cbox').hidden=false;$('code').focus();return}
+s=j;try{localStorage.setItem('gbacc',JSON.stringify(s))}catch(x){}load()};
+$('out').onclick=out;load();
+</script></body></html>

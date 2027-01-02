@@ -92,5 +92,22 @@ $('login').onsubmit=e=>{e.preventDefault();key=$('key').value;$('key').value='';
 $('q').oninput=draw;$('reload').onclick=load;$('out').onclick=()=>{logout();say('')};
 if(key)load();
 </script>
+<script>
+// إضافة وثيقة لحساب العميل
+new MutationObserver(()=>{document.querySelectorAll('#list .card:not([data-acc])').forEach(c=>{c.dataset.acc=1;
+const no=(c.textContent.match(/GB-[A-Z]{2}\d+/)||[''])[0],w=document.createElement('div');w.className='row';
+for(const [label,action] of [['ارفع الوثيقة لحساب العميل','add'],['كلمة سر جديدة','reset']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>acc(action,no);w.append(b)}
+c.append(w)})}).observe(document.getElementById('list'),{childList:true});
+async function acc(action,no){
+const body={action,no};
+const send=async()=>{const r=await fetch('/api/account',{method:'POST',headers:{'x-admin-key':key},body:JSON.stringify(body)});
+if(!r.ok)return alert(r.status===404?'ما لقينا حساب':'ما تم. الملف لازم أقل من 4 ميجا');const j=await r.json();
+alert(j.password?'كلمة السر الجديدة للحساب '+j.id+': '+j.password:'انضافت لحساب '+j.id)};
+if(action==='reset'){body.id=prompt('إيميل أو رقم العميل');return body.id&&send()}
+body.title=prompt('اسم الوثيقة','بطاقة العضوية');if(!body.title)return;
+const i=document.createElement('input');i.type='file';i.accept='image/jpeg,image/png,application/pdf';
+i.onchange=()=>{const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{body.file=r.result;send()};r.readAsDataURL(f)};
+const b=document.createElement('button');b.textContent='اختر ملف الوثيقة';b.style.cssText='position:fixed;inset:auto 14px 20px;z-index:9;background:#0b1f35;color:#fff';b.onclick=()=>{b.remove();i.click()};document.body.append(b)}
+</script>
 </body>
 </html>

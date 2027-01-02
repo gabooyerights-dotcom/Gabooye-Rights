@@ -1008,8 +1008,7 @@ const icons=document.querySelector("#drw .df");if(icons)w.querySelector(".df").i
 addEventListener("keydown",k=>{if(k.key==="Escape"&&w.classList.contains("on"))shut()})}
 w.dir=L==="ar"?"rtl":"ltr";const title={ar:"حسابي",so:"Akoonkayga"}[L]||"My account";w.querySelector(".dh b").textContent=title;
 const f=w.querySelector("iframe");f.title=title;
-f.onload=()=>{let ok=false;try{ok=!!f.contentDocument.getElementById("app")}catch(x){}if(!ok)location.href="account.html"};
-f.src="account.html?drawer=1";
+f.dataset.drawer="1";if(!f.srcdoc)fetch("account.html").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{f.srcdoc=t}).catch(()=>{location.href="account.html"});else f.srcdoc=f.srcdoc;
 requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.add("on")));document.body.style.overflow="hidden"})})()</script>
 <style>#lsheet>div{background:linear-gradient(170deg,#173657,#0b1f35 70%);border-top:2px solid #c9a14f;border-radius:28px 28px 0 0}
 #lsheet i{background:#ffffff40}

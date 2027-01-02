@@ -500,7 +500,7 @@ const shrink=f=>new Promise(ok=>{if(!f.type.startsWith("image/"))return ok(f);co
 const M=(ar,so,en)=>({ar,so,en})[lang];
 function done_(){sent=true;$("msg").textContent=M("وصل طلبك إلى اللجنة. رقم طلبك: ","Codsigaagu wuu gaadhay guddiga. Lambarkaaga: ","The committee has received your request. Your number: ")+$("no").textContent;$("req").textContent=M("تابع طلبك عبر واتساب","Kala soco codsigaaga WhatsApp","Follow up on WhatsApp")}
 $("rvok").onclick=async e=>{if(!$("adm").hidden){local(e);return}const b=$("rvok");b.disabled=true;$("rvp").textContent=M("جاري الإرسال…","Waa la dirayaa…","Sending…");
-try{let fd_ses="";const ses=localStorage.getItem("gbacc");if(!ses){alert(M("سجّل دخولك أولاً، ثم ارجع واضغط إرسال.","Marka hore gal akoonkaaga, kadib soo noqo oo dir.","Please sign in first, then come back and send."));window.open("account.html","_blank");throw 0}fd_ses=ses;const br=$("k").value;if(!held||held.br!==br){const r=await fetch("/api/next",{method:"POST",body:JSON.stringify({branch:br,session:ses})});if(r.status===401){localStorage.removeItem("gbacc");location.href="account.html?next="+mode}if(!r.ok)throw 0;held={br,no:(await r.json()).no}}
+try{let fd_ses="";const ses=localStorage.getItem("gbacc");if(!ses){alert(M("سجّل دخولك أولاً، ثم ارجع واضغط إرسال.","Marka hore gal akoonkaaga, kadib soo noqo oo dir.","Please sign in first, then come back and send."));window.open("account.html","_blank");throw 0}fd_ses=ses;const br=$("k").value;if(!held||held.br!==br||held.m!==mode){const r=await fetch("/api/next",{method:"POST",body:JSON.stringify({branch:br,type:mode,session:ses})});if(r.status===401){localStorage.removeItem("gbacc");location.href="account.html?next="+mode}if(!r.ok)throw 0;held={br,m:mode,no:(await r.json()).no}}
 const fd=new FormData();fd.set("form-name","request");fd.set("number",held.no);fd.set("type",mode);fd.set("language",cl);fd.set("session",fd_ses);
 fd.set("details",[...$("rvl").querySelectorAll("dt")].filter(d=>!d.hidden).map(d=>d.textContent+": "+d.nextElementSibling.textContent).join("\n"));
 const data={m:mode,cl,no:held.no,v:fields().map(x=>x.value)};fd.set("link",location.origin+location.pathname+"#d="+encodeURIComponent(JSON.stringify(data)));
@@ -677,7 +677,7 @@ const T=[["متابعة حالة الطلب","اكتب رقم طلبك لتعر�
 ["La soco codsigaaga","Geli lambarka codsigaaga","Raadi","La diray","Guddiga","La ansixiyay","Waa la raadinayaa…","Guddiga ayaa eegaya codsigaaga","Codsigaaga waa la ansixiyay","Lambarkan lama helin","Lama xiriiri karin, mar kale isku day"],
 ["Track your request","Enter your request number to see where it is","Track","Submitted","Under review","Approved","Searching…","The committee is reviewing your request","Your request is approved","No request found with this number","Could not connect. Try again."]];
 const box=document.createElement("section");box.id="trk";
-box.innerHTML='<h2></h2><p class="hint"></p><form><input id="trkno" placeholder="GB-MD001" autocomplete="off" aria-label="Request number"><button type="submit"></button></form><ol><li><i>1</i><span></span></li><li><i>2</i><span></span></li><li><i>3</i><span></span></li></ol><output aria-live="polite"></output>';
+box.innerHTML='<h2></h2><p class="hint"></p><form><input id="trkno" placeholder="GB-MD-MB01" autocomplete="off" aria-label="Request number"><button type="submit"></button></form><ol><li><i>1</i><span></span></li><li><i>2</i><span></span></li><li><i>3</i><span></span></li></ol><output aria-live="polite"></output>';
 document.getElementById("home").append(box);
 const q=s=>box.querySelector(s),li_=box.querySelectorAll("li");let msg=0,date="";
 const x=()=>["ar","so","en"].indexOf(lang)<0?2:["ar","so","en"].indexOf(lang);
@@ -789,6 +789,17 @@ w.onclick=e=>{if(e.target===w)shut()};addEventListener("keydown",e=>{if(e.key===
 #mcard .mpic img{width:100%;height:100%;border-radius:6px;object-fit:cover}
 #mcard .mpic input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}
 #mcard .mpic i{position:absolute;bottom:0;inset-inline-start:0;width:26px;height:26px;border-radius:50%;background:#e3c78d;color:#0b1f35;font:700 20px/26px sans-serif;text-align:center}
+#mcard:has(.mpic){display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto 1fr auto auto auto;column-gap:16px;background:linear-gradient(135deg,#101d33 60%,#243f66);border:0;border-top:6px solid #c7a35f}
+#mcard:has(.mpic)>.mpic{position:relative;top:auto;inset-inline-end:auto;grid-area:1/1/4/2;width:104px;height:136px;border-color:#c7a35f;border-radius:10px}
+#mcard:has(.mpic)>small{grid-area:1/2;padding:0;font-size:.75rem;letter-spacing:2px;text-transform:uppercase}
+#mcard:has(.mpic)>b{grid-area:2/2;align-self:center;padding:0;font-size:1.2rem;line-height:1.4;margin:4px 0}
+#mcard:has(.mpic)>.st{grid-area:3/2;justify-self:start;max-width:100%;margin:0;padding:0;border:0;color:#e3c78d;font-size:1rem;font-weight:700}
+#mcard:has(.mpic)>.st.ok::before{content:"TITLE";display:block;font-size:.7rem;font-weight:400;color:#fff9}
+#mcard:has(.mpic)>bdi{grid-area:4/1/5/3;display:flex;justify-content:space-between;margin-top:16px;padding:12px 0 0;border-top:1px solid #ffffff2a;font-weight:700;letter-spacing:2px;font-size:.9rem}
+#mcard:has(.mpic)>bdi::before{content:"Member No.";font-weight:400;letter-spacing:0;color:#fffa}
+#mcard:has(.mpic)>button{grid-area:5/1/6/3;background:transparent;border:1.5px solid #c7a35f;color:#e3c78d}
+html[lang=ar] #mcard:has(.mpic)>.st.ok::before{content:"المسمى"}html[lang=ar] #mcard:has(.mpic)>bdi{flex-direction:row-reverse}html[lang=ar] #mcard:has(.mpic)>bdi::before{content:"رقم العضوية"}
+html[lang=so] #mcard:has(.mpic)>.st.ok::before{content:"DARAJADA"}html[lang=so] #mcard:has(.mpic)>bdi::before{content:"Lambarka xubinta"}
 @media print{#mcard{display:none!important}}</style>
 <script>
 window.gbSquare=async(f,plain)=>{let u="";if(!plain)try{u=await swapBg(f,"#ffffff")}catch(e){}const src=u||URL.createObjectURL(f);
@@ -814,10 +825,10 @@ if(pics[no]===undefined){pics[no]=v;photo({no}).then(j=>{if(!j)return;if(j.img){
 if(v)return;
 l.insertAdjacentHTML("beforeend","<i>+</i>");const inp=document.createElement("input");inp.type="file";inp.accept="image/*";l.append(inp);
 inp.onchange=()=>{const f=inp.files[0];if(f)window.gbSquare(f).then(d=>{pics[no]=d;try{localStorage.setItem("gbpic:"+no,d)}catch(e){}photo({no,img:d});draw()})}}
-function draw(){if(!u)return;const t=T[document.documentElement.lang]||T.en;box.textContent="";box.hidden=false;add("small",t[0]);
+function draw(){if(!u)return;const t=T[document.documentElement.lang]||T.en;box.textContent="";box.hidden=false;const head=add("small",t[0]);
 const mine=u.orders.filter(o=>o.mode==="k"&&o.state!=="rejected"),o=mine.filter(o=>o.state==="approved").pop()||mine.pop();
 if(!o){add("b",u.name||s.id);add("span",{en:"Registered account",ar:"حساب مسجل",so:"Akoon diiwaangashan"}[document.documentElement.lang]||"Registered account","st");const b=add("button",t[5]);b.textContent=t[4];b.type="button";b.onclick=()=>setMode("k");return}
-pic(o.no);add("b",o.name||u.name||"");add("bdi",o.no);add("span",o.state==="approved"?((o.title&&(o.title[document.documentElement.lang]||o.title.en))||t[1]):t[2],"st");
+head.textContent="Gabooye Rights";pic(o.no);add("b",o.name||u.name||"");add("bdi",o.no);add("span",o.state==="approved"?((o.title&&(o.title[document.documentElement.lang]||o.title.en))||t[1]):t[2],o.state==="approved"?"st ok":"st");
 const d=o.state==="approved"&&u.docs.filter(d=>d.no===o.no).pop();if(!d)return;
 const b=add("button",t[3]);b.type="button";b.onclick=async()=>{b.disabled=true;const r=await api({action:"file",doc:d.id});b.disabled=false;if(!r.ok)return alert(t[6]);
 const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=o.no+"."+(d.type.includes("pdf")?"pdf":d.type.split("/")[1]);a.click()}}

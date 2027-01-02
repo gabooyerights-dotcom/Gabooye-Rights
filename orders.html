@@ -98,6 +98,7 @@ function card(o){
   const c=el('div','card'),head=el('div','head'),info=el('div');
   info.append(el('span','no',o.no),el('div','name',o.name||'بدون اسم'),el('div','sub',[o.type,o.at&&String(o.at).slice(0,10)].filter(Boolean).join(' · ')),el('span','tag s-'+o.state,ST[o.state]));
   if(member(o)&&o.title)info.append(el('span','tag tt',o.title.ar));
+  if(o.uploaded)info.append(el('span','tag s-approved','✓ مرفوعة للعضو'));
   head.append(info);
   if(member(o)){
     const img=el('img','pic');img.alt='';img.hidden=!pics[o.no];if(pics[o.no])img.src=pics[o.no];head.append(img);
@@ -118,11 +119,14 @@ function card(o){
   c.append(actions);
   if(o.owner){
     const d=el('details'),box=el('div','box'),file=el('input');file.type='file';file.accept='image/jpeg,image/png,application/pdf';
-    box.append(el('b','','رفع الوثيقة لحساب العضو'),file,btn('رفع','gold',async()=>{
+    const up=btn(o.uploaded?'تم الرفع ✓':'رفع','gold',async()=>{
       const f=file.files[0];if(!f)return toast('اختر الملف');
       if(f.size>4e6)return toast('الملف أكبر من 4MB');
       const r=await api('/api/account',{action:'add',no:o.no,title:o.type||'وثيقة',file:await readFile(f)});
-      toast(r.ok?'انرفعت الوثيقة ✓':'ما انرفعت')}),
+      if(r.ok){o.uploaded=true;draw()}
+      toast(r.ok?'تم رفع الوثيقة ✓':'ما انرفعت')});
+    file.onchange=()=>up.textContent='رفع';
+    box.append(el('b','','رفع الوثيقة لحساب العضو'),file,up,
     btn('كلمة سر جديدة للعضو','',async()=>{
       if(!confirm('تغيير كلمة سر '+o.owner+'؟'))return;
       const r=await api('/api/account',{action:'reset',id:o.owner});

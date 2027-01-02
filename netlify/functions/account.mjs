@@ -132,6 +132,7 @@ export default async (req) => {
     const mine = (await open("myorders").get(id, { type: "json" })) || [];
     const orders = await Promise.all(mine.map(async (no) => ({ no,
       ...(await open("details").get(no, { type: "json" }).then((d) => ({ mode: d?.mode, name: d?.name }))),
+      title: await open("titles").get(no, { type: "json" }),
       state: (await open("approved").get(no)) ? "approved" : (await open("rejected").get(no)) ? "rejected" : "review" })));
     return Response.json({ name: user.name, docs: user.docs, orders }, { headers: { "Cache-Control": "no-store" } });
   }

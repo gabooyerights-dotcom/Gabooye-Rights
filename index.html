@@ -962,10 +962,12 @@ const v=[...fields()].map(e=>e.id==="n"?name:e.id==="k"?branch:e.id==="by"?"":e.
 o={...o,link:"#d="+encodeURIComponent(JSON.stringify({v}))}}
 window.gbOld=true;let ok;try{ok=oldGb(o,photo,L)}finally{window.gbOld=false}$("cert").classList.toggle("gb-ok",ok&&o.state==="approved");return ok};
 const oldMode=setMode;setMode=m=>{$("cert").classList.remove("gb-ok");oldMode(m);$("by").type=window.gbOld||location.hash.startsWith("#d=")?"text":"date"};
-const by=$("by");["inputmode","pattern","maxlength"].forEach(n=>by.removeAttribute(n));by.type="date";by.min="1900-01-01";by.max=new Date().toLocaleDateString("en-CA");
+const by=$("by");["inputmode","pattern","maxlength"].forEach(n=>by.removeAttribute(n));if(!location.hash.startsWith("#d="))by.type="date";by.min="1900-01-01";by.max=new Date().toLocaleDateString("en-CA");
 by.style.cssText="width:100%;font:inherit;padding:.6rem;border:1px solid #d9d4c9;border-radius:6px;background:#fff;color:#0b1f35";
 const dobLabel=()=>$("byl").textContent=["تاريخ الميلاد","Taariikhda dhalashada","Date of birth"][li(lang)];
 const oldLabels=extraLabels;extraLabels=function(){oldLabels();dobLabel()};dobLabel();
+// the committee page draws the card before this script loads: draw it again
+if(mode==="k"&&!$("out").hidden){card();setTimeout(()=>barcode($("no").textContent),60)}
 })();
 </script>
 </body></html>

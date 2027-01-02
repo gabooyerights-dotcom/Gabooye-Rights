@@ -578,9 +578,13 @@ if(!window.html2canvas||!window.jspdf){window.print();return}
 this.disabled=true;this.textContent="…";
 try{await document.fonts.ready;
 const w=794,h=card?w*54/86:w*297/210;
-const img=await html2canvas(c,{scale:card?2:2.5,useCORS:true,backgroundColor:"#ffffff",windowWidth:1000,
+const bc=document.getElementById("bc"),cr=c.getBoundingClientRect(),br=card&&bc?bc.getBoundingClientRect():null;
+const img=await html2canvas(c,{ignoreElements:e=>card&&e.id==="bc",scale:card?2:2.5,useCORS:true,backgroundColor:"#ffffff",windowWidth:1000,
 onclone:(d,e)=>{const q=d.getElementById("bc");if(q&&card){q.setAttribute("width",w*.13);q.setAttribute("height",w*.13)}for(let n=e.parentElement;n&&n!==d.body;n=n.parentElement){n.style.maxWidth="none";n.style.width=w+"px";n.style.padding="0";n.style.margin="0"}
 e.style.cssText+=";width:"+w+"px!important;height:"+h+"px!important;margin:0!important;box-shadow:none!important;border:0!important;border-radius:0!important;filter:none!important"}});
+if(br&&br.width&&bc.querySelector("path")){const q=img.getContext("2d"),vb=bc.getAttribute("viewBox").split(" ").map(Number),sx=img.width/cr.width,sy=img.height/cr.height;
+q.save();q.setTransform(1,0,0,1,0,0);q.translate((br.left-cr.left)*sx,(br.top-cr.top)*sy);q.scale(br.width*sx/vb[2],br.height*sy/vb[3]);q.translate(-vb[0],-vb[1]);
+q.fillStyle="#fff";q.fillRect(vb[0],vb[1],vb[2],vb[3]);q.fillStyle="#000";q.fill(new Path2D(bc.querySelector("path").getAttribute("d")));q.restore()}
 let out=img;
 if(card){out=document.createElement("canvas");out.width=1588;out.height=2246;const g=out.getContext("2d"),cw=1460,ch=cw*54/86,x=(1588-cw)/2,y=(2246-ch)/2,r=cw*.04;
 const path=()=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+cw,y,x+cw,y+ch,r);g.arcTo(x+cw,y+ch,x,y+ch,r);g.arcTo(x,y+ch,x,y,r);g.arcTo(x,y,x+cw,y,r);g.closePath()};
